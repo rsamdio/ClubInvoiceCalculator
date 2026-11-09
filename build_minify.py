@@ -1,9 +1,40 @@
 #!/usr/bin/env python3
 import os
 import re
+from datetime import datetime
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
+
+def sync_invoice_year():
+    """Sync static invoice year placeholders in index.html with app.js default (currentYear + 1)."""
+    index_file = BASE / "index.html"
+    if not index_file.exists():
+        return
+
+    html = index_file.read_text(encoding='utf-8')
+    current_year = datetime.now().year
+    target_year = current_year + 1
+
+    # 1. Update invoice date chip: <span id="invoice-date-display" class="invoice-date-chip-value">Jan 1st, YYYY</span>
+    chip_pattern = r'(<span id="invoice-date-display" class="invoice-date-chip-value">)Jan 1st, \d{4}(</span>)'
+    new_html = re.sub(chip_pattern, rf'\g<1>Jan 1st, {target_year}\g<2>', html)
+
+    # 2. Update selected dropdown year inside #invoice-year-select
+    select_pattern = r'(<button id="invoice-year-select"[^>]*>[\s\S]*?<span class="selected-value">)\d{4}(</span>)'
+    new_html = re.sub(select_pattern, rf'\g<1>{target_year}\g<2>', new_html)
+
+    # 3. Update dateModified in JSON-LD structured data
+    today_str = datetime.now().strftime("%Y-%m-%d")
+    date_mod_pattern = r'("dateModified":\s*")\d{4}-\d{2}-\d{2}(")'
+    new_html = re.sub(date_mod_pattern, rf'\g<1>{today_str}\g<2>', new_html)
+
+    if new_html != html:
+        index_file.write_text(new_html, encoding='utf-8')
+        print(f"Synced invoice year in index.html -> {target_year} (dateModified: {today_str})")
+    else:
+        print(f"Invoice year in index.html already up to date ({target_year})")
+
 
 def _strip_js_line_comment(line: str) -> str:
     """Remove // comments without touching // or content inside strings."""
@@ -103,6 +134,9 @@ def write_minified(src: Path, dest: Path, minifier):
     print(f"Minified {src.name} -> {dest.name}")
 
 def main():
+    # Sync static invoice year in index.html
+    sync_invoice_year()
+
     # CSS
     css_src = BASE / "styles.css"
     if css_src.exists():

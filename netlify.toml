@@ -7,7 +7,7 @@
 
 [build]
   publish = "."
-  command = "node scripts/submit-indexnow.mjs --build"
+  command = "python3 build_minify.py && node scripts/submit-indexnow.mjs --build"
 
 # ------------------------------------------------------------------------------
 # Redirect Rules

@@ -207,7 +207,7 @@ No npm. After editing JS or CSS:
 python3 build_minify.py
 ```
 
-Generates: `styles.min.css`, `app.min.js`, `modules/*.min.js`, `pdf-worker.min.js`.
+Generates: `styles.min.css`, `app.min.js`, `modules/*.min.js`, `pdf-worker.min.js`, and synchronizes static invoice year placeholders in `index.html` to `currentYear + 1`.
 
 Production HTML should reference `.min.js` / `styles.min.css` (see `README.md`). Current `index.html` mixes minified and unminified scripts — verify before deploy.
 

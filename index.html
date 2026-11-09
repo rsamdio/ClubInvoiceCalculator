@@ -347,7 +347,7 @@
         "screenshot": "https://dues.rsamdio.org/converted-images/calculatorogimg.webp",
         "softwareVersion": "2.0",
         "datePublished": "2024-08-06",
-        "dateModified": "2026-08-11"
+        "dateModified": "2026-11-09"
     }
     </script>
 
@@ -516,6 +516,8 @@
                     <h1 class="app-bar-title">Club Invoice Calculator</h1>
                 </a>
 
+                <a href="learn/" class="app-bar-learn" title="Rotaract Club Invoice Basics">Learn</a>
+
                 <div id="login-container" class="app-bar-auth">
                     <button type="button" id="help-button" class="auth-help-btn" aria-label="Help" aria-haspopup="dialog" aria-controls="instructions-modal" title="Help">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
@@ -573,10 +575,12 @@
             <!-- Compact page intro -->
             <section class="page-intro" aria-label="About this tool">
                 <p class="page-intro-lead">Estimate your Rotaract club's January Club Invoice from your member roster, with breakdowns for Annual Dues, Pro Rata Dues, local tax, and local currency.</p>
+                <p class="page-intro-learn">New to January invoices? Practice with the free 8-step <a href="learn/" title="Rotaract Club Invoice Basics">Rotaract Club Invoice Basics</a> worksheet.</p>
                 <ul class="page-intro-badges">
                     <li>Bulk roster import</li>
                     <li>Live dues totals</li>
                     <li>Optional cloud backup</li>
+                    <li><a href="learn/" title="Rotaract Club Invoice Basics">Free 8-step Learn worksheet</a></li>
                 </ul>
             </section>
 
@@ -611,7 +615,7 @@
                         </div>
                         <div class="invoice-date-chip" title="Club invoices are based on membership as of this date">
                             <span class="invoice-date-chip-label">Invoice date</span>
-                            <span id="invoice-date-display" class="invoice-date-chip-value">Jan 1st, 2024</span>
+                            <span id="invoice-date-display" class="invoice-date-chip-value">Jan 1st, 2027</span>
                         </div>
                     </div>
 
@@ -621,7 +625,7 @@
                             <label for="invoice-year-select" class="setting-label">Invoice of January</label>
                             <div class="custom-dropdown relative">
                                 <button id="invoice-year-select" type="button" class="custom-dropdown-trigger w-full px-3 py-2.5 border border-blue-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200 text-left font-semibold bg-white flex items-center relative pr-10">
-                                    <span class="selected-value">2024</span>
+                                    <span class="selected-value">2027</span>
                                     <svg class="dropdown-arrow w-4 h-4 text-blue-600 transition-transform duration-200 absolute right-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                                     </svg>
@@ -1094,22 +1098,44 @@
                             <button type="button" id="empty-state-add-btn" class="btn btn-primary px-4 py-2">Add a member</button>
                             <button type="button" id="empty-state-bulk-btn" class="btn btn-secondary px-4 py-2">Bulk upload / Sheets</button>
                         </div>
+                        <p class="mt-4 text-sm text-gray-500">
+                            <a href="learn/" class="text-blue-600 hover:text-blue-800 font-medium underline underline-offset-2" title="Rotaract Club Invoice Basics">New to dues? Practice the 8 steps first</a>
+                        </p>
                     </div>
                 </section>
 
             </main>
 
+            <!-- Rotaract Club Invoice Basics pathway -->
+            <section class="content-section mt-14 mb-8" aria-labelledby="invoice-basics-heading">
+                <div class="basics-pathway max-w-6xl mx-auto">
+                    <div class="basics-pathway-copy">
+                        <p class="basics-pathway-kicker">Learning pathway</p>
+                        <h2 id="invoice-basics-heading" class="text-3xl font-bold text-gray-800 mb-3">Rotaract Club Invoice Basics</h2>
+                        <p class="text-lg text-gray-600 max-w-3xl mb-4">Free 8-step worksheet for January Club Invoice estimates. Same $8 / $5 rates and January 1 snapshot as this calculator. Learn at your own pace (no sign-in) or join a live session with a host code.</p>
+                        <ol class="basics-pathway-stages" aria-label="Worksheet stages">
+                            <li>Setup</li>
+                            <li>Invoice year</li>
+                            <li>Months</li>
+                            <li>USD rates</li>
+                            <li>Local currency</li>
+                            <li>Roster</li>
+                            <li>Member dues</li>
+                            <li>Tax &amp; total</li>
+                        </ol>
+                        <a href="learn/" class="btn btn-primary text-sm px-4 py-2.5 mt-5 inline-flex">Start the 8-step worksheet</a>
+                    </div>
+                </div>
+            </section>
+
             <!-- Understanding RI Dues -->
             <section class="content-section mt-14 mb-8">
                 <div class="text-center mb-8">
                     <h2 class="text-3xl font-bold text-gray-800 mb-3">Understanding RI Dues</h2>
-                    <p class="text-lg text-gray-600 max-w-3xl mx-auto">Learn about Rotary International dues structure and calculation principles</p>
+                    <p class="text-lg text-gray-600 max-w-3xl mx-auto">Reference notes on Rotary International dues structure and how this calculator bills</p>
                     <div class="mt-4 flex flex-wrap justify-center gap-3">
                         <a href="how-ri-dues-work.html" class="btn btn-secondary text-sm px-4 py-2.5">
                             How this Calculator Works
-                        </a>
-                        <a href="learn/" class="btn btn-primary text-sm px-4 py-2.5" target="_blank" rel="noopener noreferrer">
-                            Learn Rotaract Club Invoice Basics
                         </a>
                         <a href="faq.html" class="btn btn-secondary text-sm px-4 py-2.5">
                             Frequently asked questions
@@ -1364,7 +1390,7 @@
                         <nav class="site-footer-nav" aria-label="Footer">
                             <a href="faq.html">FAQ</a>
                             <a href="how-ri-dues-work.html">How dues work</a>
-                            <a href="learn/" title="Rotaract Club Invoice Basics" target="_blank" rel="noopener noreferrer">Learn</a>
+                            <a href="learn/" title="Rotaract Club Invoice Basics">Learn</a>
                             <a href="terms.html">Terms</a>
                             <a href="privacy.html">Privacy</a>
                         </nav>
@@ -3069,6 +3095,7 @@
                 <div class="modal-tips">
                     <h4>Quick Tips</h4>
                     <ul>
+                        <li>New to January billing? Start with <a href="learn/" title="Rotaract Club Invoice Basics">Rotaract Club Invoice Basics</a>, the free 8-step worksheet, before you build a live estimate.</li>
                         <li>Double-check join dates before you generate a PDF. They drive Annual Dues and Pro Rata Dues.</li>
                         <li>If a member joins on 1 January of the selected invoice year, they are billed full-year Annual Dues on that invoice. If they join later in the year, this invoice shows $0 and Pro Rata Dues start on the next January invoice.</li>
                         <li>Google Sheets import only works if the sheet is shared so anyone with the link can view it.</li>
