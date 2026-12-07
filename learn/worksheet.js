@@ -4,18 +4,17 @@
     const ANNUAL = { university: 5, community: 8 };
     const CODE_LEN = 6;
     const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    const STORAGE_KEY = 'rsamdio-learn-worksheet-v1';
+    const STORAGE_KEY = 'rsamdio-learn-worksheet-v2';
     const LIVE_SESSION_KEY = 'rsamdio-learn-live-v1';
+    const MONTH_LABELS = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
 
     const STAGES = [
         { id: 0, label: 'Setup' },
         { id: 1, label: 'Invoice year' },
         { id: 2, label: 'Months' },
-        { id: 3, label: 'USD rates' },
-        { id: 4, label: 'Local currency' },
-        { id: 5, label: 'Roster' },
-        { id: 6, label: 'Member dues' },
-        { id: 7, label: 'Tax & total' }
+        { id: 3, label: 'Rates' },
+        { id: 4, label: 'Roster & dues' },
+        { id: 5, label: 'Final invoice' }
     ];
 
     const state = {
@@ -28,6 +27,7 @@
         maxReached: 0,
         clubBase: null,
         groupsPassed: {},
+        checkAttempts: {},
         joinedAt: null,
         completedAt: null
     };
@@ -37,23 +37,20 @@
     let liveWriteTimer = null;
 
     const HINTS = {
-        'invoice-2026-start-month': 'A January invoice starts at the beginning of the year. Which month is that?',
-        'invoice-2026-start-year': 'A January 2026 invoice covers which calendar year?',
-        'invoice-2026-end-month': 'A January invoice covers the full calendar year. Which month does that year end?',
-        'invoice-2026-end-year': 'Does this invoice cover only 2026, or does it extend into another year?',
         'invoice-2027-start-month': 'A January invoice starts at the beginning of that year. Which month is that?',
         'invoice-2027-start-year': 'A January 2027 invoice covers which calendar year?',
         'invoice-2027-end-month': 'A January invoice covers the full calendar year. Which month does that year end?',
         'invoice-2027-end-year': 'Does this invoice cover only 2027, or does it extend into another year?',
+        'invoice-not-rotary': 'A January Club Invoice covers the calendar year (January–December), not the Rotary Year (July–June).',
+        'months-feb': 'They joined on 10 February, after the 1st. Start counting from March through December.',
         'months-july': 'They joined on 1 July, so July counts. How many months remain in 2026, including July?',
-        'months-aug': 'They joined after the 1st. Start counting from the next month through December.',
-        'months-oct': 'They joined after 1 October. What is the first month that counts?',
+        'months-dec': 'They joined on 30 December, after the 1st. Is there a later month in 2026 to count?',
         'annual-usd': 'Annual dues are $5 per member for University-based clubs and $8 per member for Community-based clubs. Use the club type you selected in Setup.',
         'month-usd': 'Divide the annual dues by 12, then round to two decimal places. Enter exactly two decimals, not the unrounded result.',
         'annual-inr': 'Multiply the rounded annual USD amount by 96, then round the result to two decimal places.',
-        'month-inr': 'Multiply the rounded monthly USD amount from the previous stage by 96. Do not use an unrounded calculation such as 5/12 or 8/12.',
+        'month-inr': 'Multiply the rounded monthly USD amount by 96. Do not use an unrounded calculation such as 5/12 or 8/12.',
         'm1-active': 'Were they an active member on 1 January 2027?',
-        'm1-months': 'They joined on 10 February 2026, after the 1st. What is the first countable month? Then count the applicable months through December 2026.',
+        'm1-months': 'They joined on 10 February 2026, after the 1st. What is the first countable month? Then count through December 2026.',
         'm2-active': 'Are they an active member on the invoice date?',
         'm2-months': 'They joined on 1 July, so July counts. How many countable months are there through December?',
         'm3-active': 'A late-December join is still on the roster on 1 January. Are they an active member on the invoice date?',
@@ -74,51 +71,43 @@
         'p3': 'Multiply the rounded monthly local-currency amount by their unbilled 2026 months. How many months did they have?',
         'p4': 'Multiply the rounded monthly local-currency amount by their unbilled 2026 months. How many months did they have?',
         'p5': 'They can still have Pro Rata Dues for unbilled 2026 months even if they are not active on 1 January 2027. Monthly amount × their unbilled months.',
-        'qty-members': 'This should match the total number of active members.',
-        'unit-annual': 'Unit price is the annual dues per member in local currency.',
-        'tot-annual': 'Active members × annual dues per member in local currency.',
-        'qty-months': 'This should match the total Pro Rata Dues months.',
-        'unit-prorata': 'Unit price is the monthly Pro Rata Dues amount in local currency.',
-        'tot-prorata': 'Total months × monthly Pro Rata Dues amount in local currency.',
-        'qty-tax-m': 'Tax on Annual Dues uses the same member quantity.',
         'unit-tax-a': 'For this sample, tax is 18% of the Annual Dues unit price. Round to two decimal places.',
         'tot-tax-a': 'For this sample, tax is 18% of the Annual Dues total. Round to two decimal places.',
-        'qty-tax-mo': 'Tax on Pro Rata Dues uses the same month quantity.',
-        'unit-tax-p': 'For this sample, tax is 18% of the monthly local-currency unit price. Round to two decimal places, as the raw 18% calculation may have extra digits.',
+        'unit-tax-p': 'For this sample, tax is 18% of the monthly local-currency unit price. Round to two decimal places.',
         'tot-tax-p': 'For this sample, tax is 18% of the Pro Rata Dues total. Round to two decimal places.',
         'grand': 'Add the four already-rounded amounts: Rotaract Dues, Pro Rata Dues, and both local-tax lines.',
-        'prev-bal': 'Previous balance carries over from earlier invoices. Unpaid dues increase the amount owed. Credits or overpayments reduce the bill. This sample has no previous balance, so enter 0.',
+        'prev-bal': 'Previous balance carries over from earlier invoices. This sample has no previous balance, so enter 0.',
         'club-bal': 'January–December charges plus previous balance.'
+    };
+
+    const WORKED_STEPS = {
+        invoice: 'A January 2027 invoice covers January 2027 through December 2027 (calendar year). It does not cover the Rotary Year (July–June).',
+        months: '10 Feb (after 1st) → March–December = 10. 1 Jul (on 1st) → July–December = 6. 30 Dec (after 1st) → no later 2026 month = 0.',
+        rates: 'Annual USD is $5 (university) or $8 (community). Month USD = annual ÷ 12, rounded to two decimals. Local = each rounded USD figure × 96, rounded again.',
+        roster: 'Active on 1 Jan 2027 gets Annual Dues; otherwise 0. Pro Rata = monthly local × unbilled 2026 months. Watch Member 3 (0 months) and Member 5 (left mid-year, still has Pro Rata).',
+        final: 'Tax unit = 18% of each dues unit price. Tax total = 18% of each dues line total. Grand total = dues totals + both tax totals. Previous balance for this sample is 0.'
     };
 
     const GROUP_REFLECT = {
         invoice: {
             ok: 'You got the invoice year right. A January invoice covers the full calendar year, January through December.',
-            off: 'A January invoice covers one full calendar year. Check the highlighted dropdowns: start month, start year, end month, and end year.'
+            off: 'A January invoice covers one full calendar year. Check the highlighted fields, including the Rotary Year contrast.'
         },
         months: {
-            ok: 'You got the month counts right. They match the 1st-of-month rule.',
+            ok: 'You got the month counts right. They match the 1st-of-month rule used in the sample roster.',
             off: 'Check who joined on the 1st and who joined after the 1st. Count only the remaining months in 2026.'
         },
-        'usd-rates': {
-            ok: 'You got the USD rates right, rounded to two decimal places. Carry these exact figures to the next stage.',
-            off: 'Stay with the club type you selected. Use the annual dues first, then divide by 12 and round to two decimal places. Enter exactly two decimals. Extra digits or different rounding will not pass.'
-        },
-        inr: {
-            ok: 'You got the local-currency conversion right. Your amounts correctly reflect the $1 = 96 exchange rate using your rounded USD figures.',
-            off: 'Multiply the rounded USD figures by 96. Do not use the unrounded 5/12 or 8/12 calculations. Round the result to two decimal places.'
+        rates: {
+            ok: 'You got the USD and local-currency rates right. Carry these exact figures forward.',
+            off: 'Stay with your club type. Annual ÷ 12 for monthly USD (two decimals), then × 96 for local amounts (two decimals again).'
         },
         roster: {
-            ok: 'You got the roster right. The active flags and month totals are correct for this sample club.',
-            off: 'Review each member once more. Were they still active on 1 January 2027? Then recount their applicable 2026 months. Pay special attention to Members 3 and 5, as they are the most common sources of errors.'
-        },
-        'member-dues': {
-            ok: 'You got the per-member amounts right. Now carry these amounts into the invoice table.',
-            off: 'Annual dues are all or nothing based on active status on 1 January 2027. Pro Rata Dues = monthly local-currency amount × unbilled 2026 months from the previous invoice. Keep two decimals for every amount.'
+            ok: 'You got the roster and per-member dues right for this sample club.',
+            off: 'Review each member: active on 1 January 2027? Then months and amounts. Members 3 and 5 are common error points.'
         },
         final: {
             ok: 'You built the invoice correctly. You can now confidently explain this table to a club.',
-            off: 'Use the same lines as the invoice: Members for Rotaract Dues, Months for Pro Rata Dues, then 18% local tax on each. Add the four totals. Previous balance carries over from earlier invoices: unpaid balances add to the amount owed, while credits reduce it. This sample has a previous balance of 0, so the club balance matches the January–December charges.'
+            off: 'Complete the 18% local-tax lines on each dues total, enter previous balance 0, then add for January–December charges and club balance.'
         }
     };
 
@@ -160,17 +149,14 @@
         const grand = money(totAnnual + totProrata + totTaxA + totTaxP);
 
         return {
-            'invoice-2026-start-month': { type: 'choice', value: '1' },
-            'invoice-2026-start-year': { type: 'choice', value: '2026' },
-            'invoice-2026-end-month': { type: 'choice', value: '12' },
-            'invoice-2026-end-year': { type: 'choice', value: '2026' },
             'invoice-2027-start-month': { type: 'choice', value: '1' },
             'invoice-2027-start-year': { type: 'choice', value: '2027' },
             'invoice-2027-end-month': { type: 'choice', value: '12' },
             'invoice-2027-end-year': { type: 'choice', value: '2027' },
+            'invoice-not-rotary': { type: 'choice', value: 'no' },
+            'months-feb': { type: 'number', value: 10 },
             'months-july': { type: 'number', value: 6 },
-            'months-aug': { type: 'number', value: 4 },
-            'months-oct': { type: 'number', value: 2 },
+            'months-dec': { type: 'number', value: 0 },
             'annual-usd': { type: 'money', value: annualUsd },
             'month-usd': { type: 'money', value: monthUsd },
             'annual-inr': { type: 'money', value: annualInr },
@@ -217,15 +203,28 @@
 
     const GROUPS = {
         invoice: [
-            'invoice-2026-start-month', 'invoice-2026-start-year', 'invoice-2026-end-month', 'invoice-2026-end-year',
-            'invoice-2027-start-month', 'invoice-2027-start-year', 'invoice-2027-end-month', 'invoice-2027-end-year'
+            'invoice-2027-start-month', 'invoice-2027-start-year', 'invoice-2027-end-month', 'invoice-2027-end-year',
+            'invoice-not-rotary'
         ],
-        months: ['months-july', 'months-aug', 'months-oct'],
-        'usd-rates': ['annual-usd', 'month-usd'],
-        inr: ['annual-inr', 'month-inr'],
-        roster: ['m1-active', 'm1-months', 'm2-active', 'm2-months', 'm3-active', 'm3-months', 'm4-active', 'm4-months', 'm5-active', 'm5-months', 'total-active', 'total-months'],
-        'member-dues': ['a1', 'a2', 'a3', 'a4', 'a5', 'p1', 'p2', 'p3', 'p4', 'p5'],
-        final: ['qty-members', 'unit-annual', 'tot-annual', 'qty-months', 'unit-prorata', 'tot-prorata', 'qty-tax-m', 'unit-tax-a', 'tot-tax-a', 'qty-tax-mo', 'unit-tax-p', 'tot-tax-p', 'grand', 'prev-bal', 'club-bal']
+        months: ['months-feb', 'months-july', 'months-dec'],
+        rates: ['annual-usd', 'month-usd', 'annual-inr', 'month-inr'],
+        roster: [
+            'm1-active', 'm1-months', 'm2-active', 'm2-months', 'm3-active', 'm3-months', 'm4-active', 'm4-months',
+            'm5-active', 'm5-months', 'total-active', 'total-months',
+            'a1', 'a2', 'a3', 'a4', 'a5', 'p1', 'p2', 'p3', 'p4', 'p5'
+        ],
+        final: ['unit-tax-a', 'tot-tax-a', 'unit-tax-p', 'tot-tax-p', 'grand', 'prev-bal', 'club-bal']
+    };
+
+    const TIMELINE_RANGES = {
+        'months-feb': { start: 3, end: 12 },
+        'months-july': { start: 7, end: 12 },
+        'months-dec': { start: 0, end: 0 },
+        'm1-months': { start: 3, end: 12 },
+        'm2-months': { start: 7, end: 12 },
+        'm3-months': { start: 0, end: 0 },
+        'm4-months': { start: 0, end: 0 },
+        'm5-months': { start: 4, end: 7 }
     };
 
     function fieldEl(key) {
@@ -362,6 +361,207 @@
         }
     }
 
+    function clearReveal(groupId) {
+        const box = document.querySelector('[data-reveal="' + groupId + '"]');
+        if (!box) return;
+        box.hidden = true;
+        box.className = 'ws-reveal';
+        box.innerHTML = '';
+    }
+
+    function fillCorrectAnswers(groupId) {
+        const specs = expected();
+        const keys = GROUPS[groupId];
+        if (!specs || !keys) return;
+        keys.forEach((key) => {
+            const el = fieldEl(key);
+            const spec = specs[key];
+            if (!el || !spec) return;
+            if (spec.type === 'money') el.value = Number(spec.value).toFixed(2);
+            else el.value = String(spec.value);
+            syncSelectTrigger(el);
+            markField(key, { ok: true, empty: false });
+        });
+        state.groupsPassed[groupId] = true;
+        state.checkAttempts[groupId] = 0;
+        clearReveal(groupId);
+        const reflect = document.querySelector('[data-reflect="' + groupId + '"]');
+        if (reflect) {
+            reflect.hidden = false;
+            reflect.className = 'ws-reflect is-ok';
+            reflect.textContent = congratulate(GROUP_REFLECT[groupId].ok) + ' Correct answers are filled in so you can study them.';
+        }
+        if (groupId === 'roster') revealMonthChips(true);
+        if (groupId === 'rates' || groupId === 'roster') prefillFinalInvoice();
+        if (groupId === 'final') {
+            const banner = document.getElementById('complete-banner');
+            if (banner) banner.hidden = false;
+            if (!state.completedAt) state.completedAt = Date.now();
+        }
+        renderCarryStrip();
+        renderTimelines();
+        persistSoon();
+        updateNav();
+    }
+
+    function showRevealPanel(groupId, attempt) {
+        const box = document.querySelector('[data-reveal="' + groupId + '"]');
+        if (!box) return;
+        box.hidden = false;
+        if (attempt === 2) {
+            box.className = 'ws-reveal is-steps';
+            box.innerHTML = '<p><strong>Worked steps:</strong> ' + escapeText(WORKED_STEPS[groupId] || '') + '</p>';
+            return;
+        }
+        box.className = 'ws-reveal';
+        box.innerHTML = '<p>Still stuck? You can reveal the correct answers for this stage and read the explanation.</p>' +
+            '<div class="ws-reveal-actions"><button type="button" class="btn btn-secondary btn-sm" data-fill-group="' +
+            groupId + '">Show correct answers</button></div>';
+        const btn = box.querySelector('[data-fill-group]');
+        if (btn) {
+            btn.addEventListener('click', () => fillCorrectAnswers(groupId));
+        }
+    }
+
+    function revealMonthChips(show) {
+        document.querySelectorAll('.ws-months-reveal').forEach((el) => {
+            el.hidden = !show;
+        });
+    }
+
+    function prefillFinalInvoice() {
+        const specs = expected();
+        if (!specs || !state.groupsPassed.rates || !state.groupsPassed.roster) return;
+        const keys = [
+            'qty-members', 'unit-annual', 'tot-annual',
+            'qty-months', 'unit-prorata', 'tot-prorata',
+            'qty-tax-m', 'qty-tax-mo'
+        ];
+        keys.forEach((key) => {
+            const el = fieldEl(key);
+            const spec = specs[key];
+            if (!el || !spec) return;
+            if (spec.type === 'money') el.value = Number(spec.value).toFixed(2);
+            else el.value = String(spec.value);
+        });
+    }
+
+    let carryScrollIdleTimer = null;
+
+    function syncCarryScrollRail() {
+        const list = document.getElementById('carry-strip-list');
+        const shell = list && list.closest('.ws-ref-scroll');
+        const rail = shell && shell.querySelector('.ws-ref-rail');
+        const thumb = rail && rail.querySelector('.ws-ref-thumb');
+        if (!list || !shell || !rail || !thumb) return;
+
+        const overflow = list.scrollWidth > list.clientWidth + 1;
+        rail.hidden = !overflow;
+        if (!overflow) {
+            shell.classList.remove('is-scrolling');
+            thumb.style.width = '100%';
+            thumb.style.left = '0%';
+            return;
+        }
+
+        const ratio = list.clientWidth / list.scrollWidth;
+        const thumbPct = Math.max(ratio * 100, 16);
+        const maxScroll = list.scrollWidth - list.clientWidth;
+        const travelPct = Math.max(100 - thumbPct, 0);
+        const offsetPct = maxScroll > 0 ? (list.scrollLeft / maxScroll) * travelPct : 0;
+        thumb.style.width = thumbPct + '%';
+        thumb.style.left = offsetPct + '%';
+    }
+
+    function onCarryListScroll() {
+        const list = document.getElementById('carry-strip-list');
+        const shell = list && list.closest('.ws-ref-scroll');
+        if (shell) shell.classList.add('is-scrolling');
+        syncCarryScrollRail();
+        clearTimeout(carryScrollIdleTimer);
+        carryScrollIdleTimer = setTimeout(() => {
+            if (shell) shell.classList.remove('is-scrolling');
+        }, 180);
+    }
+
+    function bindCarryScrollRail() {
+        const list = document.getElementById('carry-strip-list');
+        if (!list || list.dataset.railBound === '1') return;
+        list.dataset.railBound = '1';
+        list.addEventListener('scroll', onCarryListScroll, { passive: true });
+        window.addEventListener('resize', syncCarryScrollRail);
+    }
+
+    function renderCarryStrip() {
+        const strip = document.getElementById('carry-strip');
+        const list = document.getElementById('carry-strip-list');
+        if (!strip || !list) return;
+        const specs = expected();
+        const rows = [];
+        // Show club type once the learner has moved past Setup (or already passed later stages).
+        if (state.clubBase && (state.stage > 0 || state.groupsPassed.rates || state.groupsPassed.roster)) {
+            const rate = state.clubBase === 'community' ? '$8/year' : '$5/year';
+            rows.push({
+                label: 'Club type',
+                value: clubShortLabel() + ' · ' + rate
+            });
+        }
+        if (specs && state.groupsPassed.rates) {
+            rows.push({
+                label: 'Annual dues',
+                value: '$' + specs['annual-usd'].value.toFixed(2) + ' → ' + specs['annual-inr'].value.toFixed(2) + ' local'
+            });
+            rows.push({
+                label: 'Monthly Pro Rata',
+                value: '$' + specs['month-usd'].value.toFixed(2) + ' → ' + specs['month-inr'].value.toFixed(2) + ' local'
+            });
+        }
+        if (specs && state.groupsPassed.roster) {
+            rows.push({
+                label: 'Roster totals',
+                value: specs['total-active'].value + ' active · ' + specs['total-months'].value + ' Pro Rata months'
+            });
+        }
+        list.innerHTML = rows.map((row) =>
+            '<div class="ws-ref-item"><dt>' + escapeText(row.label) + '</dt><dd>' + escapeText(row.value) + '</dd></div>'
+        ).join('');
+        strip.hidden = rows.length === 0 || state.view !== 'worksheet';
+        bindCarryScrollRail();
+        requestAnimationFrame(syncCarryScrollRail);
+    }
+
+    function monthOn(range, monthIndex) {
+        if (!range || !range.start || !range.end) return false;
+        return monthIndex >= range.start && monthIndex <= range.end;
+    }
+
+    function renderTimelines() {
+        document.querySelectorAll('[data-timeline-for]').forEach((el) => {
+            const key = el.getAttribute('data-timeline-for');
+            const range = TIMELINE_RANGES[key];
+            el.innerHTML = MONTH_LABELS.map((label, i) => {
+                const month = i + 1;
+                const on = monthOn(range, month);
+                return '<span class="ws-timeline-month' + (on ? ' is-on' : '') + '">' + label + '</span>';
+            }).join('');
+        });
+    }
+
+    function syncSetupModeCopy() {
+        const optional = document.getElementById('setup-optional-label');
+        const help = document.getElementById('setup-profile-help');
+        const emailHelper = document.getElementById('email-helper');
+        if (state.mode === 'live') {
+            if (optional) optional.hidden = true;
+            if (help) help.textContent = 'Your host can see your name, email, and club. Enter them before you continue.';
+            if (emailHelper) emailHelper.textContent = 'Required for this live session and your completion certificate.';
+        } else {
+            if (optional) optional.hidden = false;
+            if (help) help.textContent = 'You can add these later when you claim a certificate. Club base is enough to start.';
+            if (emailHelper) emailHelper.textContent = 'Used later to claim your completion certificate.';
+        }
+    }
+
     function checkGroup(groupId) {
         const keys = GROUPS[groupId];
         const specs = expected();
@@ -388,6 +588,18 @@
             }
         });
 
+        if (allOk) {
+            state.checkAttempts[groupId] = 0;
+            clearReveal(groupId);
+        } else if (!anyEmpty) {
+            state.checkAttempts[groupId] = (state.checkAttempts[groupId] || 0) + 1;
+            const attempt = state.checkAttempts[groupId];
+            if (attempt >= 2) showRevealPanel(groupId, attempt);
+            else clearReveal(groupId);
+        } else {
+            clearReveal(groupId);
+        }
+
         if (reflect) {
             reflect.hidden = false;
             if (allOk) {
@@ -399,8 +611,8 @@
                     reflect.textContent = 'Fill in every dropdown and field in this stage, then check your entries again.';
                 } else if (groupId === 'invoice' && wrongCount) {
                     reflect.textContent = wrongCount === 1
-                        ? 'One selection is incorrect. Read the note under the highlighted dropdown and try again.'
-                        : wrongCount + ' selections are incorrect. Read the notes under the highlighted dropdowns and try again.';
+                        ? 'One selection is incorrect. Read the note under the highlighted field and try again.'
+                        : wrongCount + ' selections are incorrect. Read the notes under the highlighted fields and try again.';
                 } else {
                     reflect.textContent = GROUP_REFLECT[groupId].off;
                 }
@@ -409,6 +621,8 @@
 
         const wasFinal = !!state.groupsPassed.final;
         state.groupsPassed[groupId] = allOk;
+        if (groupId === 'roster') revealMonthChips(allOk);
+        if (allOk && (groupId === 'rates' || groupId === 'roster')) prefillFinalInvoice();
         if (groupId === 'final') {
             const banner = document.getElementById('complete-banner');
             if (banner) {
@@ -422,6 +636,7 @@
                 }
             }
         }
+        renderCarryStrip();
         persistSoon();
         updateNav();
         return allOk;
@@ -676,12 +891,13 @@
         if (state.mode !== 'self') return;
         try {
             const payload = {
-                version: 1,
+                version: 2,
                 savedAt: Date.now(),
                 stage: state.stage,
                 maxReached: state.maxReached,
                 clubBase: state.clubBase,
                 groupsPassed: state.groupsPassed,
+                checkAttempts: state.checkAttempts,
                 learnerName: (document.getElementById('learner-name') || {}).value || '',
                 learnerEmail: (document.getElementById('learner-email') || {}).value || '',
                 learnerRole: (document.getElementById('learner-role') || {}).value || '',
@@ -738,9 +954,10 @@
         const setup = document.getElementById('lead-setup');
         if (setup) {
             setup.textContent = state.mode === 'live'
-                ? 'Your host can see your name, email, and club. Your answers stay private.'
-                : 'We’ll use your name and club type in the questions that follow.';
+                ? 'Pick your club base, then enter your name, email, district, and club so your host can see who joined. Your answers stay private.'
+                : 'Pick your club base first. That sets the $8 or $5 Annual Dues used in every later stage.';
         }
+        syncSetupModeCopy();
 
         const invoice = document.getElementById('lead-invoice');
         if (invoice) {
@@ -754,83 +971,52 @@
                 'for a <strong>January 2027</strong> invoice, Pro Rata Dues cover applicable months in <em>2026</em> after the member joined. Count from the <strong>1st of each month</strong>.';
         }
 
-        const usd = document.getElementById('lead-usd');
-        if (usd) {
-            usd.innerHTML = (prefix || '') + 'for ' + escapeText(club) +
-                ', enter only those rates. Round every money amount on this worksheet to two decimal places. You chose <strong id="chosen-base-label">' +
-                escapeText(clubShortLabel()) + '</strong>.';
+        const ratesLead = document.getElementById('lead-rates');
+        if (ratesLead) {
+            ratesLead.innerHTML = (prefix || '') + 'for ' + escapeText(club) +
+                ', enter Annual and monthly dues in USD, then convert at <strong>$1 = 96</strong>. You chose <strong id="chosen-base-label">' +
+                escapeText(clubShortLabel()) + '</strong>. Round every money amount to two decimal places.';
         }
 
         const rates = expected();
         const cheer = congratsPrefix();
 
-        const inr = document.getElementById('lead-inr');
-        if (inr) {
-            if (rates) {
-                inr.innerHTML = cheer +
-                    'you got the USD rates right: <strong>$' + rates['annual-usd'].value.toFixed(2) +
-                    '</strong> annual and <strong>$' + rates['month-usd'].value.toFixed(2) +
-                    '</strong> per month. Now convert them at <strong>$1 = 96</strong> in local currency.';
-            } else {
-                inr.innerHTML = (prefix || '') +
-                    'this worksheet uses a sample exchange rate of <strong>$1 = 96</strong> in local currency. Multiply each rounded USD amount by 96 to calculate the local currency amount. Do not pick a different rate.';
-            }
-        }
-
         const roster = document.getElementById('lead-roster');
         if (roster) {
-            roster.innerHTML = (prefix || '') +
-                'here are five members. Who is still <strong>active as of 1 January 2027</strong>, and how many months of <strong>2026 Pro Rata Dues</strong> apply to each?';
-        }
-
-        const dues = document.getElementById('lead-dues');
-        if (dues) {
-            if (rates) {
+            if (rates && state.groupsPassed.rates) {
                 const annual = rates['annual-inr'].value.toFixed(2);
                 const monthly = rates['month-inr'].value.toFixed(2);
-                dues.innerHTML = cheer +
-                    'you got the local-currency rates right: <strong>' + annual +
-                    '</strong> annual and <strong>' + monthly +
-                    '</strong> per month. Active members are charged <strong>' + annual +
-                    '</strong> for 2027. Pro Rata Dues = <strong>' + monthly +
-                    '</strong> × that member\'s unbilled 2026 months.';
+                roster.innerHTML = cheer +
+                    'use <strong>' + annual + '</strong> annual and <strong>' + monthly +
+                    '</strong> per month. Mark who is <strong>active as of 1 January 2027</strong>, count <strong>2026 Pro Rata months</strong>, then enter each member’s dues.';
             } else {
-                dues.innerHTML = (prefix || '') +
-                    'use the rounded annual and monthly local-currency amounts from the previous stage. Active members are charged the 2027 annual amount. Pro Rata Dues = monthly amount × unbilled 2026 months (months not billed on the previous January invoice). Keep two decimals.';
+                roster.innerHTML = (prefix || '') +
+                    'here are five members for the <strong>January 2027</strong> invoice. Mark who is active on 1 January 2027, count their 2026 Pro Rata months, then enter Annual and Pro Rata amounts in local currency.';
             }
-        }
-
-        const hintDues = document.getElementById('hint-dues');
-        if (hintDues) {
-            hintDues.innerHTML = 'Each member card displays their unbilled 2026 months. Those months were not billed on the January 2026 invoice, so they appear as Pro Rata Dues here. Annual dues apply only if the member is active on 1 January 2027. Pro Rata Dues can still apply if a member left during 2026. Keep two decimal places.';
         }
 
         const fin = document.getElementById('lead-final');
         const hintFinal = document.getElementById('hint-final');
         if (fin) {
-            if (rates) {
+            if (rates && state.groupsPassed.roster) {
                 const members = rates['total-active'].value;
                 const monthsTotal = rates['total-months'].value;
                 const annual = rates['annual-inr'].value.toFixed(2);
                 const monthly = rates['month-inr'].value.toFixed(2);
                 fin.innerHTML = cheer +
-                    'you got the roster and rates right. You have <strong>' + members +
-                    ' active members</strong> and <strong>' + monthsTotal +
-                    ' months</strong> of Pro Rata Dues. Annual Dues are <strong>' + annual +
-                    '</strong> and the Pro Rata unit price is <strong>' + monthly +
-                    '</strong>. For this sample, the local tax rate is <strong>18%</strong>.';
+                    'dues lines are filled from your earlier answers (<strong>' + members +
+                    ' members</strong>, <strong>' + monthsTotal +
+                    ' months</strong>, unit prices <strong>' + annual + '</strong> and <strong>' + monthly +
+                    '</strong>). Complete the <strong>18%</strong> local-tax lines, previous balance, and totals.';
             } else {
                 fin.innerHTML = (prefix || '') +
-                    'this uses the same layout as the club invoice. Fill in the quantity, unit price, and total for each line. For this sample, the local tax rate is 18%.';
+                    'dues quantities and unit prices fill in after you pass Rates and Roster. Then complete the local-tax lines and totals.';
             }
         }
-        if (hintFinal && rates) {
-            hintFinal.innerHTML = 'Rotaract Dues quantity is the <strong>' + rates['total-active'].value +
-                ' active members</strong>. Pro Rata quantity is the <strong>' + rates['total-months'].value +
-                ' unbilled 2026 months</strong>. Unit prices are the Annual Dues and monthly amounts from previous stages. Quantity × unit price = line total. For this sample, tax is 18% of each applicable dues line, not 18% of the grand total. Previous balance carries over from earlier invoices: unpaid dues add to the bill, while credits or overpayments reduce it. This sample club has no previous balance, so enter 0.';
-        }
-        if (hintFinal && !rates) {
-            hintFinal.innerHTML = 'Use your roster totals and the local-currency rates from the previous stages. Quantity × unit price = line total. For this sample, tax is 18% of each applicable dues line, not 18% of the grand total. Previous balance carries over from earlier invoices: unpaid dues add to the bill, while credits or overpayments reduce it. This sample club has no previous balance, so enter 0.';
+        if (hintFinal && rates && state.groupsPassed.roster) {
+            hintFinal.innerHTML = 'Tax is 18% of each dues unit price and each dues line total. Add Rotaract Dues, Pro Rata Dues, and both tax lines for January–December charges. Previous balance for this sample is 0.';
+        } else if (hintFinal) {
+            hintFinal.innerHTML = 'Tax is 18% of each applicable dues line, not 18% of the grand total. Previous balance for this sample is 0.';
         }
     }
 
@@ -841,11 +1027,13 @@
         if (landing) landing.hidden = view !== 'landing';
         if (joinPanel) joinPanel.hidden = view !== 'join';
         document.body.classList.toggle('is-landing', view === 'landing' || view === 'join');
+        document.body.classList.toggle('is-worksheet', view === 'worksheet');
 
         if (view !== 'worksheet') {
             document.querySelectorAll('.ws-stage[data-stage]').forEach((sec) => {
                 sec.hidden = true;
             });
+            renderCarryStrip();
         }
     }
 
@@ -867,6 +1055,37 @@
         if (first) first.focus();
     }
 
+    function normalizeGroupsPassed(raw) {
+        const src = raw && typeof raw === 'object' ? raw : {};
+        const isLegacy = !!(src['usd-rates'] || src.inr || src['member-dues']);
+        const next = {};
+        if (src.invoice) next.invoice = true;
+        if (src.months) next.months = true;
+        if (src.final) next.final = true;
+        if (isLegacy) {
+            // Old 8-stage keys: require both halves before marking the merged group.
+            if (src['usd-rates'] && src.inr) next.rates = true;
+            if (src.roster && src['member-dues']) next.roster = true;
+        } else {
+            if (src.rates) next.rates = true;
+            if (src.roster) next.roster = true;
+        }
+        return next;
+    }
+
+    function normalizeProgress(progress) {
+        const src = progress && typeof progress === 'object' ? progress : {};
+        const last = STAGES.length - 1;
+        return {
+            stage: Math.min(Math.max(0, Number(src.stage) || 0), last),
+            maxReached: Math.min(Math.max(0, Number(src.maxReached) || 0), last),
+            groupsPassed: normalizeGroupsPassed(src.groupsPassed),
+            joinedAt: Number(src.joinedAt) || null,
+            completedAt: Number(src.completedAt) || null,
+            updatedAt: Number(src.updatedAt) || null
+        };
+    }
+
     function restoreFromCache() {
         let raw;
         try {
@@ -881,7 +1100,7 @@
         } catch (err) {
             return false;
         }
-        if (!data || data.version !== 1) return false;
+        if (!data || data.version !== 2) return false;
 
         const nameEl = document.getElementById('learner-name');
         const emailEl = document.getElementById('learner-email');
@@ -894,15 +1113,24 @@
         if (clubEl) clubEl.value = data.clubName || '';
         if (districtEl) districtEl.value = data.learnerDistrict || '';
 
+        const progress = normalizeProgress({
+            stage: data.stage,
+            maxReached: data.maxReached,
+            groupsPassed: data.groupsPassed,
+            completedAt: data.completedAt
+        });
         state.clubBase = data.clubBase || null;
-        state.groupsPassed = data.groupsPassed || {};
-        state.maxReached = Number(data.maxReached) || 0;
+        state.groupsPassed = progress.groupsPassed;
+        state.checkAttempts = data.checkAttempts || {};
+        state.maxReached = progress.maxReached;
         state.certificateSubmitted = data.certificateSubmitted || false;
+        state.completedAt = progress.completedAt;
         applyFields(data.fields);
         applyClubBaseUI();
+        revealMonthChips(!!state.groupsPassed.roster);
+        prefillFinalInvoice();
 
-        const resumeStage = Math.min(Number(data.stage) || 0, STAGES.length - 1);
-        state.stage = resumeStage;
+        state.stage = progress.stage;
         enterSelfPaced();
         setSaveStatus('Restored from this device.');
         return true;
@@ -913,6 +1141,7 @@
         state.maxReached = 0;
         state.clubBase = null;
         state.groupsPassed = {};
+        state.checkAttempts = {};
         state.joinedAt = null;
         state.completedAt = null;
         state.certificateSubmitted = false;
@@ -940,9 +1169,16 @@
             box.textContent = '';
             box.className = 'ws-reflect';
         });
+        document.querySelectorAll('.ws-reveal').forEach((box) => {
+            box.hidden = true;
+            box.innerHTML = '';
+            box.className = 'ws-reveal';
+        });
+        revealMonthChips(false);
         const banner = document.getElementById('complete-banner');
         if (banner) banner.hidden = true;
         applyClubBaseUI();
+        renderCarryStrip();
     }
 
     function leaveLiveSession() {
@@ -1174,8 +1410,8 @@
         if (title) title.textContent = name ? ('Congratulations, ' + name) : 'Congratulations';
         if (body) {
             body.textContent = state.mode === 'live'
-                ? 'You finished all eight stages. You can stay in the room. Your host can see that you’ve finished.'
-                : 'You finished all eight stages: invoice year, months, rates, local currency, roster, member dues, tax, and totals. Next, try the live calculator with your own club.';
+                ? 'You finished all six stages. You can stay in the room. Your host can see that you’ve finished.'
+                : 'You finished all six stages: invoice year, months, rates, roster and dues, tax, and totals. Next, try the live calculator with your own club.';
         }
         overlay.hidden = false;
         const closeBtn = document.getElementById('ws-celebrate-close');
@@ -1208,12 +1444,15 @@
     function renderNav() {
         const ol = document.getElementById('stage-nav');
         if (!ol) return;
+        const short = ['Setup', 'Year', 'Months', 'Rates', 'Roster', 'Final'];
         ol.innerHTML = '';
         STAGES.forEach((s) => {
             const li = document.createElement('li');
             const btn = document.createElement('button');
             btn.type = 'button';
-            btn.textContent = (s.id + 1) + '. ' + s.label;
+            btn.textContent = (s.id + 1) + ' ' + (short[s.id] || s.label);
+            btn.title = s.label;
+            btn.setAttribute('aria-label', 'Stage ' + (s.id + 1) + ': ' + s.label);
             btn.disabled = s.id > state.maxReached;
             if (s.id === state.stage) btn.classList.add('is-current');
             else if (s.id < state.stage) btn.classList.add('is-done');
@@ -1226,12 +1465,21 @@
     }
 
     function showStage(n) {
+        const prevStage = state.stage;
         state.stage = n;
+        const groupByStage = { 1: 'invoice', 2: 'months', 3: 'rates', 4: 'roster', 5: 'final' };
+        if (prevStage !== n && groupByStage[prevStage]) {
+            state.checkAttempts[groupByStage[prevStage]] = 0;
+            clearReveal(groupByStage[prevStage]);
+        }
         persistSoon();
         document.querySelectorAll('.ws-stage[data-stage]').forEach((sec) => {
             sec.hidden = Number(sec.dataset.stage) !== n;
         });
+        if (n === 5) prefillFinalInvoice();
         applyPersonalization();
+        renderCarryStrip();
+        renderTimelines();
         renderNav();
         updateNav();
         closeAllSelects();
@@ -1239,13 +1487,13 @@
     }
 
     function canLeaveSetup() {
-        const name = ((document.getElementById('learner-name') || {}).value || '').trim();
-        const email = ((document.getElementById('learner-email') || {}).value || '').trim();
-        if (!name || !state.clubBase || !isValidEmail(email)) return false;
+        if (!state.clubBase) return false;
         if (state.mode === 'live') {
+            const name = ((document.getElementById('learner-name') || {}).value || '').trim();
+            const email = ((document.getElementById('learner-email') || {}).value || '').trim();
             const district = ((document.getElementById('learner-district') || {}).value || '').trim();
             const club = ((document.getElementById('club-name') || {}).value || '').trim();
-            return Boolean(district && club);
+            return Boolean(name && isValidEmail(email) && district && club);
         }
         return true;
     }
@@ -1268,20 +1516,16 @@
 
         if (state.stage === 0) {
             next.disabled = !canLeaveSetup();
-            const name = ((document.getElementById('learner-name') || {}).value || '').trim();
-            const email = ((document.getElementById('learner-email') || {}).value || '').trim();
             if (state.mode === 'live') {
                 hint.textContent = canLeaveSetup()
                     ? 'Continue when you are ready.'
-                    : (!state.clubBase && name && isValidEmail(email)
+                    : (!state.clubBase
                         ? 'Select your club base: institution-based or community-based.'
-                        : 'Enter your name, email, district, club, and club base to continue.');
+                        : 'Enter your name, email, district, and club to continue.');
             } else {
                 hint.textContent = canLeaveSetup()
                     ? 'Continue when you are ready.'
-                    : (!state.clubBase && name && isValidEmail(email)
-                        ? 'Select your club base: institution-based or community-based.'
-                        : 'Enter your name, email, and select a club base to continue.');
+                    : 'Select your club base to continue. Profile details can wait until the certificate.';
             }
             return;
         }
@@ -1289,14 +1533,12 @@
         const groupByStage = {
             1: 'invoice',
             2: 'months',
-            3: 'usd-rates',
-            4: 'inr',
-            5: 'roster',
-            6: 'member-dues',
-            7: 'final'
+            3: 'rates',
+            4: 'roster',
+            5: 'final'
         };
         const g = groupByStage[state.stage];
-        if (state.stage < 7) {
+        if (state.stage < 5) {
             next.disabled = !state.groupsPassed[g];
             hint.textContent = state.groupsPassed[g]
                 ? 'Looks good. Continue when you are ready.'
@@ -1343,11 +1585,14 @@
             joinedAt: state.joinedAt
         };
         if (state.completedAt) progress.completedAt = state.completedAt;
-        return {
+        const payload = {
             profile: profileFromForm(),
             progress: progress,
             fields: collectFields()
         };
+        // Preserve after cert claim: writeLiveNow uses set(), which would otherwise wipe this flag.
+        if (state.certificateSubmitted) payload.certificateSubmitted = true;
+        return payload;
     }
 
     async function writeLiveNow() {
@@ -1473,21 +1718,26 @@
         if (existing) {
             applyProfile(existing.profile);
             if (existing.progress) {
-                state.groupsPassed = existing.progress.groupsPassed || {};
-                state.maxReached = Number(existing.progress.maxReached) || 0;
-                state.stage = Math.min(Number(existing.progress.stage) || 0, STAGES.length - 1);
-                state.joinedAt = Number(existing.progress.joinedAt) || Date.now();
-                state.completedAt = Number(existing.progress.completedAt) || null;
+                const progress = normalizeProgress(existing.progress);
+                state.groupsPassed = progress.groupsPassed;
+                state.maxReached = progress.maxReached;
+                state.stage = progress.stage;
+                state.joinedAt = progress.joinedAt || Date.now();
+                state.completedAt = progress.completedAt;
             } else {
                 state.joinedAt = Date.now();
                 state.completedAt = null;
             }
+            state.certificateSubmitted = !!existing.certificateSubmitted;
             if (existing.profile && existing.profile.clubBase) state.clubBase = existing.profile.clubBase;
             applyFields(existing.fields);
             applyClubBaseUI();
+            revealMonthChips(!!state.groupsPassed.roster);
+            prefillFinalInvoice();
         } else {
             state.joinedAt = Date.now();
             state.completedAt = null;
+            state.certificateSubmitted = false;
         }
 
         showJoinError('');
@@ -1515,7 +1765,9 @@
                 Object.keys(state.groupsPassed).forEach((k) => {
                     if (k !== 'invoice' && k !== 'months') state.groupsPassed[k] = false;
                 });
+                revealMonthChips(false);
                 applyPersonalization();
+                renderCarryStrip();
                 persistSoon();
                 updateNav();
             });
@@ -1610,9 +1862,30 @@
         });
     });
 
+    function groupForField(key) {
+        return Object.keys(GROUPS).find((g) => GROUPS[g].indexOf(key) !== -1) || null;
+    }
+
     document.querySelectorAll('[data-check]').forEach((el) => {
-        el.addEventListener('input', persistSoon);
-        el.addEventListener('change', persistSoon);
+        const onEdit = () => {
+            const key = el.getAttribute('data-check');
+            const groupId = groupForField(key);
+            if (groupId && !state.groupsPassed[groupId]) {
+                state.checkAttempts[groupId] = 0;
+                clearReveal(groupId);
+            } else if (groupId && state.groupsPassed[groupId]) {
+                // Editing a passed group invalidates the pass until re-checked
+                state.groupsPassed[groupId] = false;
+                state.checkAttempts[groupId] = 0;
+                clearReveal(groupId);
+                if (groupId === 'roster') revealMonthChips(false);
+                updateNav();
+                renderCarryStrip();
+            }
+            persistSoon();
+        };
+        el.addEventListener('input', onEdit);
+        el.addEventListener('change', onEdit);
     });
 
     const resetBtn = document.getElementById('btn-reset');

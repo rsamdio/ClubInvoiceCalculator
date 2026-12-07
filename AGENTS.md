@@ -153,7 +153,7 @@ Tax and local currency are applied in `updateTotal()` using `taxPercentage` and 
 4. **Cloud sync:** Manual Save → `getCurrentData()` → `saveUserData()` / `loadUserData()` with local-vs-cloud conflict dialog.
 5. **PDF:** Inline in `index.html` → worker message → `logInvoiceSummary()` on success.
 6. **Admin:** Sign in → check Firestore `admins/{uid}` → auto-mirror `admins/{uid}: true` to RTDB → search users by email, view roster/invoices, promote admins, invite/delete workshop hosts, view Learn completions, and export all completions as CSV with formula injection sanitization.
-7. **Learn (self-paced):** `/learn/` → localStorage `rsamdio-learn-worksheet-v1` → eight stages; no email, no sign-in.
+7. **Learn (self-paced):** `/learn/` → localStorage `rsamdio-learn-worksheet-v2` → six stages; self-paced starts with club base only (email at certificate); live join still needs profile.
 8. **Learn (live):** participant enters 6-digit code → Anonymous Auth → writes `rooms/{CODE}/participants/{uid}`. Host at `/learn/host.html` signs in with Google (admin or `workshopHosts/{uid}`) → two-step console (all sessions → this session). Denied view includes retry and account switch controls.
 
 ## Public API (`window.appFunctions`)
@@ -272,7 +272,7 @@ Manual QA (no automated test suite):
 - [ ] Generate PDF; verify summary logged for authenticated users
 - [ ] Admin: sign in as admin, search user, view roster and invoice history
 - [ ] Admin: Workshop Hosts tab list / invite / remove
-- [ ] `/learn/`: self-paced path; no email; stages check exact two-decimal money
+- [ ] `/learn/`: self-paced path; club base only to start; stages check exact two-decimal money; progressive reveal works
 - [ ] Host: New session, join with 6-digit code, board updates, close, export CSV
 - [ ] Hosts only see their own sessions; two-step All sessions → This session
 

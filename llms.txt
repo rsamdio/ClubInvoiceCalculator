@@ -21,7 +21,7 @@
 - Prior-year mid-year joiners: next January includes full-year Annual Dues plus Pro Rata Dues for unbilled months in the prior year — formula (Annual ÷ 12) × months
 
 ## Rotaract Club Invoice Basics worksheet
-- Free eight-stage practice for January Club Invoice estimates using Annual Dues and Pro Rata Dues, as used in the Club Invoice Calculator by Rotaract South Asia MDIO
+- Free six-stage practice for January Club Invoice estimates using Annual Dues and Pro Rata Dues, as used in the Club Invoice Calculator by Rotaract South Asia MDIO
 - Self-paced (answers stay on the device) or live session via a 6-digit host code
 - Based on membership as of 1 January, with Community-Based $8 / University-Based $5 Annual Dues and Pro Rata Dues for unbilled prior-year months
 - Host console at /learn/host.html is not a public page

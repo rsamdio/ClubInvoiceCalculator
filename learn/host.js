@@ -8,20 +8,16 @@
         'Setup',
         'Invoice year',
         'Months',
-        'USD rates',
-        'Local currency',
-        'Roster',
-        'Member dues',
-        'Tax & total'
+        'Rates',
+        'Roster & dues',
+        'Final invoice'
     ];
     const PASS_GROUPS = [
         ['invoice', 'Invoice year'],
         ['months', 'Months'],
-        ['usd-rates', 'USD rates'],
-        ['inr', 'Local currency'],
-        ['roster', 'Roster'],
-        ['member-dues', 'Member dues'],
-        ['final', 'Tax & total']
+        ['rates', 'Rates'],
+        ['roster', 'Roster & dues'],
+        ['final', 'Final invoice']
     ];
 
     const ui = {
@@ -136,9 +132,39 @@
         return '-';
     }
 
-    function stageLabel(n) {
+    function isLegacyProgress(progress) {
+        const src = (progress && progress.groupsPassed) || {};
+        return !!(src['usd-rates'] || src.inr || src['member-dues']);
+    }
+
+    // Map pre-redesign 8-stage indices onto the current 6-stage pathway for board display.
+    function normalizeStageIndex(n, progress) {
         const idx = Number(n);
+        if (!Number.isFinite(idx) || idx < 0) return 0;
+        if (isLegacyProgress(progress) || idx >= STAGE_LABELS.length) {
+            // old: Setup, Year, Months, USD, INR, Roster, Member dues, Final
+            const legacyMap = [0, 1, 2, 3, 3, 4, 4, 5];
+            if (idx < legacyMap.length) return legacyMap[idx];
+            return STAGE_LABELS.length - 1;
+        }
+        return Math.min(idx, STAGE_LABELS.length - 1);
+    }
+
+    function stageLabel(n, progress) {
+        const idx = normalizeStageIndex(n, progress);
         return STAGE_LABELS[idx] ? (idx + 1) + '. ' + STAGE_LABELS[idx] : '-';
+    }
+
+    function groupsPassedForDisplay(progress) {
+        const src = (progress && progress.groupsPassed) || {};
+        if (!isLegacyProgress(progress)) return src;
+        return {
+            invoice: !!src.invoice,
+            months: !!src.months,
+            rates: !!(src['usd-rates'] && src.inr),
+            roster: !!(src.roster && src['member-dues']),
+            final: !!src.final
+        };
     }
 
     function roomTitle(meta) {
@@ -324,7 +350,7 @@
         return participantList().filter((row) => {
             if (!matchesSearch(row, q)) return false;
             if (stageFilter === 'all') return true;
-            return Number(row.progress.stage) === Number(stageFilter);
+            return normalizeStageIndex(row.progress.stage, row.progress) === Number(stageFilter);
         }).sort((a, b) => {
             const ta = Number(b.progress.updatedAt) || 0;
             const tb = Number(a.progress.updatedAt) || 0;
@@ -464,10 +490,10 @@
 
     function renderStageChips(all) {
         if (!ui.stageChips) return;
-        const short = ['Setup', 'Year', 'Months', 'USD', 'Local', 'Roster', 'Dues', 'Total'];
+        const short = ['Setup', 'Year', 'Months', 'Rates', 'Roster', 'Final'];
         const counts = STAGE_LABELS.map(() => 0);
         all.forEach((row) => {
-            const idx = Number(row.progress.stage);
+            const idx = normalizeStageIndex(row.progress.stage, row.progress);
             if (idx >= 0 && idx < counts.length) counts[idx] += 1;
         });
         const tabs = ['<button type="button" class="host-stage-tab' + (stageFilter === 'all' ? ' is-on' : '') + '" data-stage="all">' +
@@ -533,7 +559,7 @@
                 '<td>' + escapeText(name) + '</td>' +
                 '<td>' + escapeText(club) + '</td>' +
                 '<td>' + escapeText(district) + '</td>' +
-                '<td>' + escapeText(stageLabel(row.progress.stage)) + '</td>' +
+                '<td>' + escapeText(stageLabel(row.progress.stage, row.progress)) + '</td>' +
                 '<td>' + escapeText(formatRelative(row.progress.updatedAt)) + '</td>' +
                 '<td>' + escapeText(row.progress.completedAt ? formatWhen(row.progress.completedAt) : '-') + '</td>' +
                 '</tr>';
@@ -549,17 +575,17 @@
         if (!row) return;
         const profile = row.profile || {};
         const progress = row.progress || {};
-        const passed = progress.groupsPassed || {};
+        const passed = groupsPassedForDisplay(progress);
         ui.detailTitle.textContent = hideNames ? 'Participant' : (profile.name || 'Participant');
         const bits = hideNames
-            ? [['Stage', stageLabel(progress.stage)]]
+            ? [['Stage', stageLabel(progress.stage, progress)]]
             : [
                 ['Email', profile.email],
                 ['Role', profile.role],
                 ['District', profile.district],
                 ['Club', profile.clubName],
                 ['Club type', clubTypeLabel(profile.clubBase)],
-                ['Stage', stageLabel(progress.stage)],
+                ['Stage', stageLabel(progress.stage, progress)],
                 ['Joined', formatWhen(progress.joinedAt)],
                 ['Last active', formatRelative(progress.updatedAt)],
                 ['Finished', progress.completedAt ? formatWhen(progress.completedAt) : '-']
@@ -927,7 +953,7 @@
         const exportedAt = new Date().toISOString();
         const lines = [headers.join(',')];
         rows.forEach((row) => {
-            const passed = row.progress.groupsPassed || {};
+            const passed = groupsPassedForDisplay(row.progress);
             const groups = PASS_GROUPS.filter((pair) => passed[pair[0]]).map((pair) => pair[0]).join(';');
             lines.push([
                 roomTitle(meta),
@@ -941,7 +967,7 @@
                 row.profile.clubName || '',
                 row.profile.clubBase || '',
                 row.progress.stage == null ? '' : row.progress.stage,
-                stageLabel(row.progress.stage),
+                stageLabel(row.progress.stage, row.progress),
                 isoUtc(row.progress.joinedAt),
                 isoUtc(row.progress.updatedAt),
                 isoUtc(row.progress.completedAt),

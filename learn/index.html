@@ -12,7 +12,7 @@
     <title>Rotaract Club Invoice Basics | Rotaract South Asia MDIO</title>
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
     <meta name="googlebot" content="index, follow">
-    <meta name="description" content="Free eight-stage worksheet by Rotaract South Asia MDIO. Learn January 1 club invoices: $8/$5 Annual Dues, Pro Rata Dues for unbilled prior-year months, local currency, sample local tax, and roster practice.">
+    <meta name="description" content="Free six-stage worksheet by Rotaract South Asia MDIO. Learn January 1 club invoices: $8/$5 Annual Dues, Pro Rata Dues for unbilled prior-year months, local currency, sample local tax, and roster practice.">
     <meta name="author" content="Rotaract South Asia MDIO">
     <link rel="canonical" href="https://dues.rsamdio.org/learn/">
     <link rel="alternate" type="text/plain" href="https://dues.rsamdio.org/llms.txt" title="llms.txt">
@@ -33,7 +33,7 @@
     <meta name="twitter:site" content="@rsa_mdio" />
     <meta name="twitter:creator" content="@rsa_mdio" />
     <meta name="twitter:title" content="Rotaract Club Invoice Basics | Rotaract South Asia MDIO" />
-    <meta name="twitter:description" content="Eight-stage worksheet for January Club Invoice estimates: $8/$5 Annual Dues, Pro Rata Dues, local currency, and roster practice. As used in the Club Invoice Calculator by Rotaract South Asia MDIO." />
+    <meta name="twitter:description" content="Six-stage worksheet for January Club Invoice estimates: $8/$5 Annual Dues, Pro Rata Dues, local currency, and roster practice. As used in the Club Invoice Calculator by Rotaract South Asia MDIO." />
     <meta name="twitter:image" content="https://dues.rsamdio.org/converted-images/basicsogimg.webp" />
     <meta name="twitter:image:alt" content="Rotaract Club Invoice Basics by Rotaract South Asia MDIO" />
 
@@ -64,7 +64,7 @@
         "@type": "LearningResource",
         "name": "Rotaract Club Invoice Basics",
         "alternateName": "Club Invoice Basics",
-        "description": "Free eight-stage worksheet by Rotaract South Asia MDIO that teaches how to estimate a January Club Invoice using Annual Dues and Pro Rata Dues, as used in the Club Invoice Calculator by Rotaract South Asia MDIO.",
+        "description": "Free six-stage worksheet by Rotaract South Asia MDIO that teaches how to estimate a January Club Invoice using Annual Dues and Pro Rata Dues, as used in the Club Invoice Calculator by Rotaract South Asia MDIO.",
         "url": "https://dues.rsamdio.org/learn/",
         "image": "https://dues.rsamdio.org/converted-images/basicsogimg.webp",
         "inLanguage": "en",
@@ -105,7 +105,7 @@
                 "name": "What is Rotaract Club Invoice Basics?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "A free eight-stage worksheet by Rotaract South Asia MDIO that teaches how to estimate a January Club Invoice using Annual Dues and Pro Rata Dues, as used in the Club Invoice Calculator by Rotaract South Asia MDIO. You can learn at your own pace or join a live session with a 6-digit code."
+                    "text": "A free six-stage worksheet by Rotaract South Asia MDIO that teaches how to estimate a January Club Invoice using Annual Dues and Pro Rata Dues, as used in the Club Invoice Calculator by Rotaract South Asia MDIO. You can learn at your own pace or join a live session with a 6-digit code."
                 }
             },
             {
@@ -161,24 +161,37 @@
     <header class="ws-header">
         <div class="ws-header-inner">
             <div class="ws-brand">
-                <img src="../converted-images/rsamdio.webp" alt="Rotaract South Asia MDIO" class="ws-logo" width="40" height="40">
-                <div>
+                <img src="../converted-images/rsamdio.webp" alt="Rotaract South Asia MDIO" class="ws-logo" width="32" height="32">
+                <div class="ws-brand-text">
                     <p class="ws-kicker">Learning worksheet</p>
                     <h1>Rotaract Club Invoice Basics</h1>
+                    <p class="ws-brand-short" aria-hidden="true">Invoice Basics</p>
                 </div>
             </div>
             <div class="ws-header-actions">
                 <p id="save-status" class="ws-save-status" aria-live="polite"></p>
-                <button type="button" id="btn-reset" class="btn btn-secondary btn-sm">Reset worksheet</button>
-            <a href="../index.html" class="ws-link-quiet" target="_blank" rel="noopener noreferrer">Open the live calculator</a>
+                <button type="button" id="btn-reset" class="btn btn-secondary btn-sm">Reset</button>
+                <a href="../index.html" class="ws-link-quiet" target="_blank" rel="noopener noreferrer">Calculator</a>
             </div>
         </div>
-        <nav class="ws-progress" aria-label="Worksheet stages">
-            <ol id="stage-nav"></ol>
-        </nav>
+        <div class="ws-header-tools">
+            <nav class="ws-progress" aria-label="Worksheet stages">
+                <ol id="stage-nav"></ol>
+            </nav>
+        </div>
     </header>
 
     <main class="ws-main">
+        <div id="carry-strip" class="ws-ref" hidden aria-live="polite">
+            <p class="ws-ref-kicker">So far</p>
+            <div class="ws-ref-scroll">
+                <dl id="carry-strip-list" class="ws-ref-list"></dl>
+                <div class="ws-ref-rail" aria-hidden="true" hidden>
+                    <div class="ws-ref-thumb"></div>
+                </div>
+            </div>
+        </div>
+
         <section id="landing" class="ws-landing">
             <p class="ws-stage-label">Rotaract Club Invoice Basics</p>
             <h2>How do you want to learn?</h2>
@@ -221,135 +234,80 @@
             </div>
         </section>
 
-        <!-- Stage 0: Setup -->
+<!-- Stage 0: Setup -->
         <section class="ws-stage" data-stage="0" hidden>
-            <p class="ws-stage-label">Stage 1 of 8</p>
-            <h2>Who is filling this worksheet?</h2>
-            <p id="lead-setup" class="ws-lead">We’ll use your name and club type in the questions that follow.</p>
+            <p class="ws-stage-label">Stage 1 of 6</p>
+            <h2>Start with your club type</h2>
+            <p id="lead-setup" class="ws-lead">Pick your club base first. That sets the $8 or $5 Annual Dues used in every later stage.</p>
+
+            <div class="ws-concept-strip" aria-label="Four rules to remember">
+                <p class="ws-concept-title">Remember these four ideas</p>
+                <ol class="ws-concept-list">
+                    <li><strong>Active on 1 January</strong> → full-year Annual Dues</li>
+                    <li><strong>Unbilled prior-year months</strong> → Pro Rata Dues</li>
+                    <li><strong>Convert with the exchange rate</strong> → local currency</li>
+                    <li><strong>Tax applies to each dues line</strong> → not once on the grand total</li>
+                </ol>
+            </div>
 
             <div class="ws-stack">
                 <div class="ws-card">
-                    <p class="ws-card-title">About you</p>
-            <div class="ws-grid-2">
-                <label class="ws-field">
-                    <span>Your name</span>
-                    <input type="text" id="learner-name" autocomplete="name" placeholder="e.g. Arun Teja Godavarthi">
-                </label>
-                <label class="ws-field">
-                    <span>Your role</span>
-                    <input type="text" id="learner-role" placeholder="e.g. Club Treasurer">
-                </label>
+                    <p class="ws-card-title">Choose your club base</p>
+                    <p class="ws-card-help">University-based and community-based clubs pay different annual RI dues. Select your club type once. All later calculations use this selection.</p>
+                    <div class="ws-choice-row" role="radiogroup" aria-label="Club base">
+                        <button type="button" class="ws-choice" data-base="university">
+                            <span class="ws-choice-title">Institution / University-Based</span>
+                            <span class="ws-choice-meta">Campus clubs · $5 / year</span>
+                        </button>
+                        <button type="button" class="ws-choice" data-base="community">
+                            <span class="ws-choice-title">Community-Based</span>
+                            <span class="ws-choice-meta">Community clubs · $8 / year</span>
+                        </button>
+                    </div>
+                    <p id="base-status" class="ws-inline-note" aria-live="polite"></p>
+                </div>
+
+                <div class="ws-card" id="setup-profile-card">
+                    <p class="ws-card-title">About you <span class="ws-card-optional" id="setup-optional-label">(optional for now)</span></p>
+                    <p class="ws-card-help" id="setup-profile-help">You can add these later when you claim a certificate. In a live session your host needs them before you continue.</p>
+                    <div class="ws-grid-2">
+                        <label class="ws-field">
+                            <span>Your name</span>
+                            <input type="text" id="learner-name" autocomplete="name" placeholder="e.g. Arun Teja Godavarthi">
+                        </label>
+                        <label class="ws-field">
+                            <span>Your role</span>
+                            <input type="text" id="learner-role" placeholder="e.g. Club Treasurer">
+                        </label>
                         <label class="ws-field ws-span-2" id="live-email-field">
                             <span>Email address</span>
                             <input type="email" id="learner-email" inputmode="email" autocomplete="email" placeholder="user@example.com">
-                            <span class="ws-helper-text">Used to claim your Completion Certificate.</span>
+                            <span class="ws-helper-text" id="email-helper">Used to claim your completion certificate.</span>
                         </label>
                         <label class="ws-field">
                             <span>District number</span>
                             <input type="text" id="learner-district" inputmode="numeric" placeholder="e.g. 3191">
                         </label>
                         <label class="ws-field">
-                    <span>Club name</span>
+                            <span>Club name</span>
                             <input type="text" id="club-name" placeholder="e.g. Rotaract Club of Bangalore East">
-                </label>
+                        </label>
                     </div>
-            </div>
-
-                <div class="ws-card">
-                    <p class="ws-card-title">Choose your club base</p>
-                    <p class="ws-card-help">University-based and community-based clubs pay different annual RI dues. Select your club type once. All later calculations use this selection.</p>
-            <div class="ws-choice-row" role="radiogroup" aria-label="Club base">
-                <button type="button" class="ws-choice" data-base="university">
-                    <span class="ws-choice-title">Institution / University-Based</span>
-                    <span class="ws-choice-meta">Campus clubs</span>
-                </button>
-                <button type="button" class="ws-choice" data-base="community">
-                    <span class="ws-choice-title">Community-Based</span>
-                    <span class="ws-choice-meta">Community clubs</span>
-                </button>
-            </div>
-            <p id="base-status" class="ws-inline-note" aria-live="polite"></p>
                 </div>
             </div>
         </section>
 
         <!-- Stage 1: Invoice year -->
         <section class="ws-stage" data-stage="1" hidden>
-            <p class="ws-stage-label">Stage 2 of 8</p>
+            <p class="ws-stage-label">Stage 2 of 6</p>
             <h2>What are you paying for?</h2>
             <p id="lead-invoice" class="ws-lead">A January invoice covers the full calendar year, January through December. You are paying for that calendar year, not for a Rotary Year (July–June).</p>
 
             <div class="ws-callout">
-                If the invoice is dated <strong>January 2027</strong>, which months does the payment cover? Select the start and end months.
+                If the invoice is dated <strong>January 2027</strong>, which months does the payment cover? Select the start and end.
             </div>
 
             <div class="ws-stack">
-            <div class="ws-period" data-period="2026">
-                <p class="ws-period-title">Jan 2026 invoice covers</p>
-                <div class="ws-period-row">
-                    <label class="ws-field">
-                        <span>Start month</span>
-                        <select data-check="invoice-2026-start-month" aria-label="Jan 2026 start month">
-                            <option value="">Month</option>
-                            <option value="1">January</option>
-                            <option value="2">February</option>
-                            <option value="3">March</option>
-                            <option value="4">April</option>
-                            <option value="5">May</option>
-                            <option value="6">June</option>
-                            <option value="7">July</option>
-                            <option value="8">August</option>
-                            <option value="9">September</option>
-                            <option value="10">October</option>
-                            <option value="11">November</option>
-                            <option value="12">December</option>
-                        </select>
-                        <span class="ws-field-feedback" hidden></span>
-                    </label>
-                    <label class="ws-field">
-                        <span>Start year</span>
-                        <select data-check="invoice-2026-start-year" aria-label="Jan 2026 start year">
-                            <option value="">Year</option>
-                            <option value="2025">2025</option>
-                            <option value="2026">2026</option>
-                            <option value="2027">2027</option>
-                            <option value="2028">2028</option>
-                        </select>
-                        <span class="ws-field-feedback" hidden></span>
-                    </label>
-                    <label class="ws-field">
-                        <span>End month</span>
-                        <select data-check="invoice-2026-end-month" aria-label="Jan 2026 end month">
-                            <option value="">Month</option>
-                            <option value="1">January</option>
-                            <option value="2">February</option>
-                            <option value="3">March</option>
-                            <option value="4">April</option>
-                            <option value="5">May</option>
-                            <option value="6">June</option>
-                            <option value="7">July</option>
-                            <option value="8">August</option>
-                            <option value="9">September</option>
-                            <option value="10">October</option>
-                            <option value="11">November</option>
-                            <option value="12">December</option>
-                        </select>
-                        <span class="ws-field-feedback" hidden></span>
-                    </label>
-                    <label class="ws-field">
-                        <span>End year</span>
-                        <select data-check="invoice-2026-end-year" aria-label="Jan 2026 end year">
-                            <option value="">Year</option>
-                            <option value="2025">2025</option>
-                            <option value="2026">2026</option>
-                            <option value="2027">2027</option>
-                            <option value="2028">2028</option>
-                        </select>
-                        <span class="ws-field-feedback" hidden></span>
-                    </label>
-                </div>
-            </div>
-
             <div class="ws-period" data-period="2027">
                 <p class="ws-period-title">Jan 2027 invoice covers</p>
                 <div class="ws-period-row">
@@ -357,18 +315,7 @@
                         <span>Start month</span>
                         <select data-check="invoice-2027-start-month" aria-label="Jan 2027 start month">
                             <option value="">Month</option>
-                            <option value="1">January</option>
-                            <option value="2">February</option>
-                            <option value="3">March</option>
-                            <option value="4">April</option>
-                            <option value="5">May</option>
-                            <option value="6">June</option>
-                            <option value="7">July</option>
-                            <option value="8">August</option>
-                            <option value="9">September</option>
-                            <option value="10">October</option>
-                            <option value="11">November</option>
-                            <option value="12">December</option>
+                            <option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option>
                         </select>
                         <span class="ws-field-feedback" hidden></span>
                     </label>
@@ -376,69 +323,97 @@
                         <span>Start year</span>
                         <select data-check="invoice-2027-start-year" aria-label="Jan 2027 start year">
                             <option value="">Year</option>
-                            <option value="2025">2025</option>
-                            <option value="2026">2026</option>
-                            <option value="2027">2027</option>
-                            <option value="2028">2028</option>
+                            <option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option>
                         </select>
                         <span class="ws-field-feedback" hidden></span>
                     </label>
-                <label class="ws-field">
+                    <label class="ws-field">
                         <span>End month</span>
                         <select data-check="invoice-2027-end-month" aria-label="Jan 2027 end month">
                             <option value="">Month</option>
-                            <option value="1">January</option>
-                            <option value="2">February</option>
-                            <option value="3">March</option>
-                            <option value="4">April</option>
-                            <option value="5">May</option>
-                            <option value="6">June</option>
-                            <option value="7">July</option>
-                            <option value="8">August</option>
-                            <option value="9">September</option>
-                            <option value="10">October</option>
-                            <option value="11">November</option>
-                            <option value="12">December</option>
+                            <option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option>
                         </select>
-                    <span class="ws-field-feedback" hidden></span>
-                </label>
-                <label class="ws-field">
+                        <span class="ws-field-feedback" hidden></span>
+                    </label>
+                    <label class="ws-field">
                         <span>End year</span>
                         <select data-check="invoice-2027-end-year" aria-label="Jan 2027 end year">
                             <option value="">Year</option>
-                            <option value="2025">2025</option>
-                            <option value="2026">2026</option>
-                            <option value="2027">2027</option>
-                            <option value="2028">2028</option>
+                            <option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option>
                         </select>
+                        <span class="ws-field-feedback" hidden></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="ws-card">
+                <p class="ws-card-title">Quick check</p>
+                <label class="ws-field">
+                    <span>Does a January Club Invoice cover the Rotary Year (July–June)?</span>
+                    <select data-check="invoice-not-rotary" aria-label="Rotary Year contrast">
+                        <option value="">Select</option>
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+                    </select>
                     <span class="ws-field-feedback" hidden></span>
                 </label>
-                </div>
             </div>
             </div>
             <button type="button" class="btn btn-secondary ws-check-btn" data-check-group="invoice">Check my thinking</button>
             <div class="ws-reflect" data-reflect="invoice" hidden></div>
+            <div class="ws-reveal" data-reveal="invoice" hidden></div>
         </section>
 
-        <!-- Stage 2: Months from join date -->
+        <!-- Stage 2: Months -->
         <section class="ws-stage" data-stage="2" hidden>
-            <p class="ws-stage-label">Stage 3 of 8</p>
+            <p class="ws-stage-label">Stage 3 of 6</p>
             <h2>How many months count?</h2>
             <p id="lead-months" class="ws-lead">For a <strong>January 2027</strong> invoice, Pro Rata Dues cover applicable months in <em>2026</em> after the member joined. Count from the <strong>1st of each month</strong>.</p>
-            <p class="ws-hint-static">If someone joins on the 1st, that month counts. If they join after the 1st, start counting from the next month.</p>
+            <p class="ws-hint-static">If someone joins on the 1st, that month counts. If they join after the 1st, start counting from the next month. These three dates return in the sample roster.</p>
 
             <div class="ws-month-list">
+                <article class="ws-month-card">
+                    <div class="ws-month-date">
+                        <span class="ws-month-day">10</span>
+                        <span class="ws-month-meta">
+                            <strong>February 2026</strong>
+                            <span>Joined after the 1st · same as Member 1</span>
+                        </span>
+                    </div>
+                    <div class="ws-timeline" data-timeline-for="months-feb" aria-hidden="true"></div>
+                    <label class="ws-field">
+                        <span>Months of 2026 that count</span>
+                        <select data-check="months-feb" aria-label="Months for February 2026">
+                            <option value="">Select months</option>
+                            <option value="0">0 months</option>
+                            <option value="1">1 month</option>
+                            <option value="2">2 months</option>
+                            <option value="3">3 months</option>
+                            <option value="4">4 months</option>
+                            <option value="5">5 months</option>
+                            <option value="6">6 months</option>
+                            <option value="7">7 months</option>
+                            <option value="8">8 months</option>
+                            <option value="9">9 months</option>
+                            <option value="10">10 months</option>
+                            <option value="11">11 months</option>
+                            <option value="12">12 months</option>
+                        </select>
+                        <span class="ws-field-feedback" hidden></span>
+                    </label>
+                </article>
                 <article class="ws-month-card">
                     <div class="ws-month-date">
                         <span class="ws-month-day">1</span>
                         <span class="ws-month-meta">
                             <strong>July 2026</strong>
-                            <span>Joined on the 1st</span>
+                            <span>Joined on the 1st · same as Member 2</span>
                         </span>
                     </div>
+                    <div class="ws-timeline" data-timeline-for="months-july" aria-hidden="true"></div>
                     <label class="ws-field">
                         <span>Months of 2026 that count</span>
-                        <select data-check="months-july" aria-label="Months for 1 July 2026">
+                        <select data-check="months-july" aria-label="Months for July 2026">
                             <option value="">Select months</option>
                             <option value="0">0 months</option>
                             <option value="1">1 month</option>
@@ -459,44 +434,16 @@
                 </article>
                 <article class="ws-month-card">
                     <div class="ws-month-date">
-                        <span class="ws-month-day">17</span>
+                        <span class="ws-month-day">30</span>
                         <span class="ws-month-meta">
-                            <strong>August 2026</strong>
-                            <span>Joined after the 1st</span>
+                            <strong>December 2026</strong>
+                            <span>Joined after the 1st · same as Member 3</span>
                         </span>
                     </div>
+                    <div class="ws-timeline" data-timeline-for="months-dec" aria-hidden="true"></div>
                     <label class="ws-field">
                         <span>Months of 2026 that count</span>
-                        <select data-check="months-aug" aria-label="Months for 17 August 2026">
-                            <option value="">Select months</option>
-                            <option value="0">0 months</option>
-                            <option value="1">1 month</option>
-                            <option value="2">2 months</option>
-                            <option value="3">3 months</option>
-                            <option value="4">4 months</option>
-                            <option value="5">5 months</option>
-                            <option value="6">6 months</option>
-                            <option value="7">7 months</option>
-                            <option value="8">8 months</option>
-                            <option value="9">9 months</option>
-                            <option value="10">10 months</option>
-                            <option value="11">11 months</option>
-                            <option value="12">12 months</option>
-                        </select>
-                        <span class="ws-field-feedback" hidden></span>
-                    </label>
-                </article>
-                <article class="ws-month-card">
-                    <div class="ws-month-date">
-                        <span class="ws-month-day">3</span>
-                        <span class="ws-month-meta">
-                            <strong>October 2026</strong>
-                            <span>Joined after the 1st</span>
-                        </span>
-                    </div>
-                    <label class="ws-field">
-                        <span>Months of 2026 that count</span>
-                        <select data-check="months-oct" aria-label="Months for 3 October 2026">
+                        <select data-check="months-dec" aria-label="Months for December 2026">
                             <option value="">Select months</option>
                             <option value="0">0 months</option>
                             <option value="1">1 month</option>
@@ -518,71 +465,63 @@
             </div>
             <button type="button" class="btn btn-secondary ws-check-btn" data-check-group="months">Check my months</button>
             <div class="ws-reflect" data-reflect="months" hidden></div>
+            <div class="ws-reveal" data-reveal="months" hidden></div>
         </section>
 
-        <!-- Stage 3: USD rates -->
+        <!-- Stage 3: Rates (USD + local) -->
         <section class="ws-stage" data-stage="3" hidden>
-            <p class="ws-stage-label">Stage 4 of 8</p>
-            <h2>Annual and per-month dues (USD)</h2>
-            <p id="lead-usd" class="ws-lead">You chose <strong id="chosen-base-label">your club base</strong>. Enter only those rates. Round every money amount on this worksheet to two decimal places.</p>
-            <p class="ws-hint-static">Monthly dues are your annual dues divided by 12, then rounded to two decimal places. Enter exactly two decimals, not the unrounded result. Later stages reuse this rounded figure, so an incorrect value here will make the final invoice incorrect.</p>
+            <p class="ws-stage-label">Stage 4 of 6</p>
+            <h2>Rates in USD and local currency</h2>
+            <p id="lead-rates" class="ws-lead">You chose <strong id="chosen-base-label">your club base</strong>. Enter the Annual Dues and monthly amount in USD, then convert with the sample rate <strong>$1 = 96</strong>. Round every money amount to two decimal places.</p>
+            <p class="ws-hint-static">Monthly USD = annual ÷ 12, then round to two decimals. Local amounts = each rounded USD figure × 96, then round again. Later stages reuse these exact figures.</p>
 
             <div class="ws-card">
                 <p class="ws-card-title">USD rates</p>
-            <div class="ws-grid-2">
-                <label class="ws-field">
-                    <span>Annual Dues for your club type (USD)</span>
-                    <input type="number" inputmode="decimal" step="0.01" data-check="annual-usd" placeholder="e.g. ?">
-                    <span class="ws-field-feedback" hidden></span>
-                </label>
-                <label class="ws-field">
-                    <span>Per-month dues (USD)</span>
+                <div class="ws-grid-2">
+                    <label class="ws-field">
+                        <span>Annual Dues for your club type (USD)</span>
+                        <input type="number" inputmode="decimal" step="0.01" data-check="annual-usd" placeholder="e.g. 5.00 or 8.00">
+                        <span class="ws-field-feedback" hidden></span>
+                    </label>
+                    <label class="ws-field">
+                        <span>Per-month dues (USD)</span>
                         <input type="number" inputmode="decimal" step="0.01" data-check="month-usd" placeholder="Nearest cent">
-                    <span class="ws-field-feedback" hidden></span>
-                </label>
+                        <span class="ws-field-feedback" hidden></span>
+                    </label>
                 </div>
             </div>
-            <button type="button" class="btn btn-secondary ws-check-btn" data-check-group="usd-rates">Check USD rates</button>
-            <div class="ws-reflect" data-reflect="usd-rates" hidden></div>
-        </section>
-
-        <!-- Stage 4: Local currency -->
-        <section class="ws-stage" data-stage="4" hidden>
-            <p class="ws-stage-label">Stage 5 of 8</p>
-            <h2>Convert to local currency</h2>
-            <p id="lead-inr" class="ws-lead">Congratulations. You got the USD rates right. This worksheet uses a sample exchange rate of <strong>$1 = 96</strong> in local currency. Multiply each rounded USD amount by 96 to calculate the local currency amount.</p>
-            <p class="ws-hint-static">Use the two-decimal USD figures from the previous stage. Annual local currency is the annual USD amount multiplied by 96. Monthly local currency is the rounded monthly USD amount multiplied by 96. Round both amounts to two decimal places.</p>
-
             <div class="ws-card">
-                <p class="ws-card-title">Local-currency amounts</p>
-            <div class="ws-grid-2">
-                <label class="ws-field">
+                <p class="ws-card-title">Local-currency amounts ($1 = 96)</p>
+                <div class="ws-grid-2">
+                    <label class="ws-field">
                         <span>Annual Dues per member</span>
-                    <input type="number" inputmode="decimal" step="0.01" data-check="annual-inr">
-                    <span class="ws-field-feedback" hidden></span>
-                </label>
-                <label class="ws-field">
+                        <input type="number" inputmode="decimal" step="0.01" data-check="annual-inr">
+                        <span class="ws-field-feedback" hidden></span>
+                    </label>
+                    <label class="ws-field">
                         <span>Pro Rata Dues / month</span>
-                    <input type="number" inputmode="decimal" step="0.01" data-check="month-inr">
-                    <span class="ws-field-feedback" hidden></span>
-                </label>
+                        <input type="number" inputmode="decimal" step="0.01" data-check="month-inr">
+                        <span class="ws-field-feedback" hidden></span>
+                    </label>
+                </div>
             </div>
-            </div>
-            <button type="button" class="btn btn-secondary ws-check-btn" data-check-group="inr">Check local-currency amounts</button>
-            <div class="ws-reflect" data-reflect="inr" hidden></div>
+            <button type="button" class="btn btn-secondary ws-check-btn" data-check-group="rates">Check rates</button>
+            <div class="ws-reflect" data-reflect="rates" hidden></div>
+            <div class="ws-reveal" data-reveal="rates" hidden></div>
         </section>
 
-        <!-- Stage 5: Sample roster -->
-        <section class="ws-stage" data-stage="5" hidden>
-            <p class="ws-stage-label">Stage 6 of 8</p>
-            <h2>Sample roster for the Jan 2027 invoice</h2>
-            <p id="lead-roster" class="ws-lead">Here are five members. Who is still <strong>active as of 1 January 2027</strong>, and how many months of <strong>2026 Pro Rata Dues</strong> apply to each?</p>
-            <p class="ws-hint-static">A leave date before 1 January 2027 means the member is not active on the invoice date. A member who joined before the January 2026 invoice has no Pro Rata Dues months on the January 2027 invoice, as they were billed as an Active member on the January 2026 invoice.</p>
+        <!-- Stage 4: Roster & dues -->
+        <section class="ws-stage" data-stage="4" hidden>
+            <p class="ws-stage-label">Stage 5 of 6</p>
+            <h2>Sample roster and member dues</h2>
+            <p id="lead-roster" class="ws-lead">Here are five members for the <strong>January 2027</strong> invoice. Mark who is active on 1 January 2027, count their 2026 Pro Rata months, then enter Annual and Pro Rata amounts in local currency.</p>
+            <p class="ws-hint-static">Annual dues apply only if active on 1 January 2027. Pro Rata Dues = monthly local amount × unbilled 2026 months. A member who left in 2026 can still owe Pro Rata Dues.</p>
 
             <div class="ws-stack">
-                <article class="ws-card">
+                <article class="ws-card" data-member="1">
                     <p class="ws-card-title">Member 1</p>
-                    <p class="ws-member-chip"><span>Joined 10 February 2026</span><span>Left: --</span></p>
+                    <p class="ws-member-chip"><span>Joined 10 February 2026</span><span>Left: --</span><span class="ws-months-reveal" hidden data-reveal-months="m1-months">10 months of 2026</span></p>
+                    <div class="ws-timeline" data-timeline-for="m1-months" aria-hidden="true"></div>
                     <div class="ws-grid-2">
                         <label class="ws-field">
                             <span>Active on 1 Jan 2027?</span>
@@ -591,14 +530,40 @@
                         </label>
                         <label class="ws-field">
                             <span>Months of 2026 that count</span>
-                            <select data-check="m1-months" aria-label="Member 1 months"><option value="">Select months</option><option value="0">0 months</option><option value="1">1 month</option><option value="2">2 months</option><option value="3">3 months</option><option value="4">4 months</option><option value="5">5 months</option><option value="6">6 months</option><option value="7">7 months</option><option value="8">8 months</option><option value="9">9 months</option><option value="10">10 months</option><option value="11">11 months</option><option value="12">12 months</option></select>
+                            <select data-check="m1-months" aria-label="Member 1 months">
+                            <option value="">Select months</option>
+                            <option value="0">0 months</option>
+                            <option value="1">1 month</option>
+                            <option value="2">2 months</option>
+                            <option value="3">3 months</option>
+                            <option value="4">4 months</option>
+                            <option value="5">5 months</option>
+                            <option value="6">6 months</option>
+                            <option value="7">7 months</option>
+                            <option value="8">8 months</option>
+                            <option value="9">9 months</option>
+                            <option value="10">10 months</option>
+                            <option value="11">11 months</option>
+                            <option value="12">12 months</option>
+                            </select>
+                            <span class="ws-field-feedback" hidden></span>
+                        </label>
+                        <label class="ws-field">
+                            <span>Annual Dues (local)</span>
+                            <input type="number" inputmode="decimal" step="0.01" data-check="a1">
+                            <span class="ws-field-feedback" hidden></span>
+                        </label>
+                        <label class="ws-field">
+                            <span>Pro Rata Dues (local)</span>
+                            <input type="number" inputmode="decimal" step="0.01" data-check="p1">
                             <span class="ws-field-feedback" hidden></span>
                         </label>
                     </div>
                 </article>
-                <article class="ws-card">
+                <article class="ws-card" data-member="2">
                     <p class="ws-card-title">Member 2</p>
-                    <p class="ws-member-chip"><span>Joined 1 July 2026</span><span>Left: --</span></p>
+                    <p class="ws-member-chip"><span>Joined 1 July 2026</span><span>Left: --</span><span class="ws-months-reveal" hidden data-reveal-months="m2-months">6 months of 2026</span></p>
+                    <div class="ws-timeline" data-timeline-for="m2-months" aria-hidden="true"></div>
                     <div class="ws-grid-2">
                         <label class="ws-field">
                             <span>Active on 1 Jan 2027?</span>
@@ -607,14 +572,40 @@
                         </label>
                         <label class="ws-field">
                             <span>Months of 2026 that count</span>
-                            <select data-check="m2-months" aria-label="Member 2 months"><option value="">Select months</option><option value="0">0 months</option><option value="1">1 month</option><option value="2">2 months</option><option value="3">3 months</option><option value="4">4 months</option><option value="5">5 months</option><option value="6">6 months</option><option value="7">7 months</option><option value="8">8 months</option><option value="9">9 months</option><option value="10">10 months</option><option value="11">11 months</option><option value="12">12 months</option></select>
+                            <select data-check="m2-months" aria-label="Member 2 months">
+                            <option value="">Select months</option>
+                            <option value="0">0 months</option>
+                            <option value="1">1 month</option>
+                            <option value="2">2 months</option>
+                            <option value="3">3 months</option>
+                            <option value="4">4 months</option>
+                            <option value="5">5 months</option>
+                            <option value="6">6 months</option>
+                            <option value="7">7 months</option>
+                            <option value="8">8 months</option>
+                            <option value="9">9 months</option>
+                            <option value="10">10 months</option>
+                            <option value="11">11 months</option>
+                            <option value="12">12 months</option>
+                            </select>
+                            <span class="ws-field-feedback" hidden></span>
+                        </label>
+                        <label class="ws-field">
+                            <span>Annual Dues (local)</span>
+                            <input type="number" inputmode="decimal" step="0.01" data-check="a2">
+                            <span class="ws-field-feedback" hidden></span>
+                        </label>
+                        <label class="ws-field">
+                            <span>Pro Rata Dues (local)</span>
+                            <input type="number" inputmode="decimal" step="0.01" data-check="p2">
                             <span class="ws-field-feedback" hidden></span>
                         </label>
                     </div>
                 </article>
-                <article class="ws-card">
+                <article class="ws-card" data-member="3">
                     <p class="ws-card-title">Member 3</p>
-                    <p class="ws-member-chip"><span>Joined 30 December 2026</span><span>Left: --</span></p>
+                    <p class="ws-member-chip"><span>Joined 30 December 2026</span><span>Left: --</span><span class="ws-months-reveal" hidden data-reveal-months="m3-months">0 months of 2026</span></p>
+                    <div class="ws-timeline" data-timeline-for="m3-months" aria-hidden="true"></div>
                     <div class="ws-grid-2">
                         <label class="ws-field">
                             <span>Active on 1 Jan 2027?</span>
@@ -623,14 +614,40 @@
                         </label>
                         <label class="ws-field">
                             <span>Months of 2026 that count</span>
-                            <select data-check="m3-months" aria-label="Member 3 months"><option value="">Select months</option><option value="0">0 months</option><option value="1">1 month</option><option value="2">2 months</option><option value="3">3 months</option><option value="4">4 months</option><option value="5">5 months</option><option value="6">6 months</option><option value="7">7 months</option><option value="8">8 months</option><option value="9">9 months</option><option value="10">10 months</option><option value="11">11 months</option><option value="12">12 months</option></select>
+                            <select data-check="m3-months" aria-label="Member 3 months">
+                            <option value="">Select months</option>
+                            <option value="0">0 months</option>
+                            <option value="1">1 month</option>
+                            <option value="2">2 months</option>
+                            <option value="3">3 months</option>
+                            <option value="4">4 months</option>
+                            <option value="5">5 months</option>
+                            <option value="6">6 months</option>
+                            <option value="7">7 months</option>
+                            <option value="8">8 months</option>
+                            <option value="9">9 months</option>
+                            <option value="10">10 months</option>
+                            <option value="11">11 months</option>
+                            <option value="12">12 months</option>
+                            </select>
+                            <span class="ws-field-feedback" hidden></span>
+                        </label>
+                        <label class="ws-field">
+                            <span>Annual Dues (local)</span>
+                            <input type="number" inputmode="decimal" step="0.01" data-check="a3">
+                            <span class="ws-field-feedback" hidden></span>
+                        </label>
+                        <label class="ws-field">
+                            <span>Pro Rata Dues (local)</span>
+                            <input type="number" inputmode="decimal" step="0.01" data-check="p3">
                             <span class="ws-field-feedback" hidden></span>
                         </label>
                     </div>
                 </article>
-                <article class="ws-card">
+                <article class="ws-card" data-member="4">
                     <p class="ws-card-title">Member 4</p>
-                    <p class="ws-member-chip"><span>Joined 27 November 2024</span><span>Left: --</span></p>
+                    <p class="ws-member-chip"><span>Joined 27 November 2024</span><span>Left: --</span><span class="ws-months-reveal" hidden data-reveal-months="m4-months">0 months of 2026</span></p>
+                    <div class="ws-timeline" data-timeline-for="m4-months" aria-hidden="true"></div>
                     <div class="ws-grid-2">
                         <label class="ws-field">
                             <span>Active on 1 Jan 2027?</span>
@@ -639,14 +656,40 @@
                         </label>
                         <label class="ws-field">
                             <span>Months of 2026 that count</span>
-                            <select data-check="m4-months" aria-label="Member 4 months"><option value="">Select months</option><option value="0">0 months</option><option value="1">1 month</option><option value="2">2 months</option><option value="3">3 months</option><option value="4">4 months</option><option value="5">5 months</option><option value="6">6 months</option><option value="7">7 months</option><option value="8">8 months</option><option value="9">9 months</option><option value="10">10 months</option><option value="11">11 months</option><option value="12">12 months</option></select>
+                            <select data-check="m4-months" aria-label="Member 4 months">
+                            <option value="">Select months</option>
+                            <option value="0">0 months</option>
+                            <option value="1">1 month</option>
+                            <option value="2">2 months</option>
+                            <option value="3">3 months</option>
+                            <option value="4">4 months</option>
+                            <option value="5">5 months</option>
+                            <option value="6">6 months</option>
+                            <option value="7">7 months</option>
+                            <option value="8">8 months</option>
+                            <option value="9">9 months</option>
+                            <option value="10">10 months</option>
+                            <option value="11">11 months</option>
+                            <option value="12">12 months</option>
+                            </select>
+                            <span class="ws-field-feedback" hidden></span>
+                        </label>
+                        <label class="ws-field">
+                            <span>Annual Dues (local)</span>
+                            <input type="number" inputmode="decimal" step="0.01" data-check="a4">
+                            <span class="ws-field-feedback" hidden></span>
+                        </label>
+                        <label class="ws-field">
+                            <span>Pro Rata Dues (local)</span>
+                            <input type="number" inputmode="decimal" step="0.01" data-check="p4">
                             <span class="ws-field-feedback" hidden></span>
                         </label>
                     </div>
                 </article>
-                <article class="ws-card">
+                <article class="ws-card" data-member="5">
                     <p class="ws-card-title">Member 5</p>
-                    <p class="ws-member-chip"><span>Joined 12 March 2026</span><span>Left: 1 July 2026</span></p>
+                    <p class="ws-member-chip"><span>Joined 12 March 2026</span><span>Left: 1 July 2026</span><span class="ws-months-reveal" hidden data-reveal-months="m5-months">4 months of 2026</span></p>
+                    <div class="ws-timeline" data-timeline-for="m5-months" aria-hidden="true"></div>
                     <div class="ws-grid-2">
                         <label class="ws-field">
                             <span>Active on 1 Jan 2027?</span>
@@ -655,130 +698,63 @@
                         </label>
                         <label class="ws-field">
                             <span>Months of 2026 that count</span>
-                            <select data-check="m5-months" aria-label="Member 5 months"><option value="">Select months</option><option value="0">0 months</option><option value="1">1 month</option><option value="2">2 months</option><option value="3">3 months</option><option value="4">4 months</option><option value="5">5 months</option><option value="6">6 months</option><option value="7">7 months</option><option value="8">8 months</option><option value="9">9 months</option><option value="10">10 months</option><option value="11">11 months</option><option value="12">12 months</option></select>
-                            <span class="ws-field-feedback" hidden></span>
-                        </label>
-            </div>
-                </article>
-                <div class="ws-card">
-                    <p class="ws-card-title">Club totals</p>
-                    <div class="ws-grid-2">
-                <label class="ws-field">
-                    <span>Total active members (count of Yes)</span>
-                    <input type="number" inputmode="numeric" data-check="total-active">
-                    <span class="ws-field-feedback" hidden></span>
-                </label>
-                <label class="ws-field">
-                    <span>Total Pro Rata Dues months (sum)</span>
-                    <input type="number" inputmode="numeric" data-check="total-months">
-                    <span class="ws-field-feedback" hidden></span>
-                </label>
-                    </div>
-                </div>
-            </div>
-            <button type="button" class="btn btn-secondary ws-check-btn" data-check-group="roster">Check roster</button>
-            <div class="ws-reflect" data-reflect="roster" hidden></div>
-        </section>
-
-        <!-- Stage 6: Per-member local currency -->
-        <section class="ws-stage" data-stage="6" hidden>
-            <p class="ws-stage-label">Stage 7 of 8</p>
-            <h2>Individual dues in local currency</h2>
-            <p id="lead-dues" class="ws-lead">Use the rounded annual and monthly local-currency amounts from the previous stage. Active members are charged the 2027 annual amount. Pro Rata Dues = monthly amount × unbilled 2026 months (months not billed on the previous January invoice). Keep two decimals.</p>
-            <p id="hint-dues" class="ws-hint-static">Each member card displays their unbilled 2026 months. Those months were not billed on the January 2026 invoice, so they appear as Pro Rata Dues here. Annual dues apply only if the member is active on 1 January 2027. Pro Rata Dues can still apply if a member left during 2026. Keep two decimal places.</p>
-
-            <div class="ws-stack">
-                <article class="ws-card">
-                    <p class="ws-card-title">Member 1</p>
-                    <p class="ws-member-chip"><span>Joined 10 February 2026</span><span>Left: --</span><span>10 months of 2026</span></p>
-                    <div class="ws-grid-2">
-                        <label class="ws-field">
-                            <span>Annual Dues</span>
-                            <input type="number" inputmode="decimal" step="0.01" data-check="a1">
+                            <select data-check="m5-months" aria-label="Member 5 months">
+                            <option value="">Select months</option>
+                            <option value="0">0 months</option>
+                            <option value="1">1 month</option>
+                            <option value="2">2 months</option>
+                            <option value="3">3 months</option>
+                            <option value="4">4 months</option>
+                            <option value="5">5 months</option>
+                            <option value="6">6 months</option>
+                            <option value="7">7 months</option>
+                            <option value="8">8 months</option>
+                            <option value="9">9 months</option>
+                            <option value="10">10 months</option>
+                            <option value="11">11 months</option>
+                            <option value="12">12 months</option>
+                            </select>
                             <span class="ws-field-feedback" hidden></span>
                         </label>
                         <label class="ws-field">
-                            <span>Pro Rata Dues</span>
-                            <input type="number" inputmode="decimal" step="0.01" data-check="p1">
-                            <span class="ws-field-feedback" hidden></span>
-                        </label>
-                    </div>
-                </article>
-                <article class="ws-card">
-                    <p class="ws-card-title">Member 2</p>
-                    <p class="ws-member-chip"><span>Joined 1 July 2026</span><span>Left: --</span><span>6 months of 2026</span></p>
-                    <div class="ws-grid-2">
-                        <label class="ws-field">
-                            <span>Annual Dues</span>
-                            <input type="number" inputmode="decimal" step="0.01" data-check="a2">
-                            <span class="ws-field-feedback" hidden></span>
-                        </label>
-                        <label class="ws-field">
-                            <span>Pro Rata Dues</span>
-                            <input type="number" inputmode="decimal" step="0.01" data-check="p2">
-                            <span class="ws-field-feedback" hidden></span>
-                        </label>
-                    </div>
-                </article>
-                <article class="ws-card">
-                    <p class="ws-card-title">Member 3</p>
-                    <p class="ws-member-chip"><span>Joined 30 December 2026</span><span>Left: --</span><span>0 months of 2026</span></p>
-                    <div class="ws-grid-2">
-                        <label class="ws-field">
-                            <span>Annual Dues</span>
-                            <input type="number" inputmode="decimal" step="0.01" data-check="a3">
-                            <span class="ws-field-feedback" hidden></span>
-                        </label>
-                        <label class="ws-field">
-                            <span>Pro Rata Dues</span>
-                            <input type="number" inputmode="decimal" step="0.01" data-check="p3">
-                            <span class="ws-field-feedback" hidden></span>
-                        </label>
-                    </div>
-                </article>
-                <article class="ws-card">
-                    <p class="ws-card-title">Member 4</p>
-                    <p class="ws-member-chip"><span>Joined 27 November 2024</span><span>Left: --</span><span>0 months of 2026</span></p>
-                    <div class="ws-grid-2">
-                        <label class="ws-field">
-                            <span>Annual Dues</span>
-                            <input type="number" inputmode="decimal" step="0.01" data-check="a4">
-                            <span class="ws-field-feedback" hidden></span>
-                        </label>
-                        <label class="ws-field">
-                            <span>Pro Rata Dues</span>
-                            <input type="number" inputmode="decimal" step="0.01" data-check="p4">
-                            <span class="ws-field-feedback" hidden></span>
-                        </label>
-                    </div>
-                </article>
-                <article class="ws-card">
-                    <p class="ws-card-title">Member 5</p>
-                    <p class="ws-member-chip"><span>Joined 12 March 2026</span><span>Left: 1 July 2026</span><span>4 months of 2026</span></p>
-                    <div class="ws-grid-2">
-                        <label class="ws-field">
-                            <span>Annual Dues</span>
+                            <span>Annual Dues (local)</span>
                             <input type="number" inputmode="decimal" step="0.01" data-check="a5">
                             <span class="ws-field-feedback" hidden></span>
                         </label>
                         <label class="ws-field">
-                            <span>Pro Rata Dues</span>
+                            <span>Pro Rata Dues (local)</span>
                             <input type="number" inputmode="decimal" step="0.01" data-check="p5">
                             <span class="ws-field-feedback" hidden></span>
                         </label>
                     </div>
                 </article>
+                <div class="ws-card">
+                    <p class="ws-card-title">Club totals</p>
+                    <div class="ws-grid-2">
+                        <label class="ws-field">
+                            <span>Total active members (count of Yes)</span>
+                            <input type="number" inputmode="numeric" data-check="total-active">
+                            <span class="ws-field-feedback" hidden></span>
+                        </label>
+                        <label class="ws-field">
+                            <span>Total Pro Rata Dues months (sum)</span>
+                            <input type="number" inputmode="numeric" data-check="total-months">
+                            <span class="ws-field-feedback" hidden></span>
+                        </label>
+                    </div>
+                </div>
             </div>
-            <button type="button" class="btn btn-secondary ws-check-btn" data-check-group="member-dues">Check member dues</button>
-            <div class="ws-reflect" data-reflect="member-dues" hidden></div>
+            <button type="button" class="btn btn-secondary ws-check-btn" data-check-group="roster">Check roster and dues</button>
+            <div class="ws-reflect" data-reflect="roster" hidden></div>
+            <div class="ws-reveal" data-reveal="roster" hidden></div>
         </section>
 
-        <!-- Stage 7: Tax + final table -->
-        <section class="ws-stage" data-stage="7" hidden>
-            <p class="ws-stage-label">Stage 8 of 8</p>
+        <!-- Stage 5: Final invoice -->
+        <section class="ws-stage" data-stage="5" hidden>
+            <p class="ws-stage-label">Stage 6 of 6</p>
             <h2>Final table (Jan 2027 invoice)</h2>
-            <p id="lead-final" class="ws-lead">This uses the same layout as the club invoice. Fill in the quantity, unit price, and total for each line. For this sample, the local tax rate is 18%.</p>
-            <p id="hint-final" class="ws-hint-static">Use your roster totals and the local-currency rates from the previous stages. Quantity × unit price = line total. For this sample, tax is 18% of each applicable dues line, not 18% of the grand total. Previous balance carries over from earlier invoices: unpaid dues add to the bill, while credits or overpayments reduce it. This sample club has no previous balance, so enter 0.</p>
+            <p id="lead-final" class="ws-lead">Dues quantities, unit prices, and dues totals are filled from your earlier answers. Complete the local-tax lines, previous balance, and club totals. For this sample, tax is 18% of each dues line.</p>
+            <p id="hint-final" class="ws-hint-static">Tax is 18% of each applicable dues line, not 18% of the grand total. Previous balance for this sample is 0. Add the four line totals for January–December charges.</p>
 
             <div class="ws-invoice-wrap">
                 <table class="ws-invoice-sheet">
@@ -795,7 +771,7 @@
                             <td class="ws-invoice-qty">
                                 <label class="ws-field">
                                     <span class="ws-sr-only">Quantity, Rotaract Dues</span>
-                                    <input type="number" data-check="qty-members" aria-label="Rotaract Dues quantity">
+                                    <input type="number" data-check="qty-members" data-prefill="1" aria-label="Rotaract Dues quantity" readonly>
                                     <span class="ws-field-feedback" hidden></span>
                                 </label>
                             </td>
@@ -804,14 +780,14 @@
                             <td>
                                 <label class="ws-field">
                                     <span class="ws-sr-only">Unit price, Rotaract Dues</span>
-                                    <input type="number" inputmode="decimal" step="0.01" data-check="unit-annual">
+                                    <input type="number" inputmode="decimal" step="0.01" data-check="unit-annual" data-prefill="1" readonly>
                                     <span class="ws-field-feedback" hidden></span>
                                 </label>
                             </td>
                             <td>
                                 <label class="ws-field">
                                     <span class="ws-sr-only">Total, Rotaract Dues</span>
-                                    <input type="number" inputmode="decimal" step="0.01" data-check="tot-annual">
+                                    <input type="number" inputmode="decimal" step="0.01" data-check="tot-annual" data-prefill="1" readonly>
                                     <span class="ws-field-feedback" hidden></span>
                                 </label>
                             </td>
@@ -820,7 +796,7 @@
                             <td class="ws-invoice-qty">
                                 <label class="ws-field">
                                     <span class="ws-sr-only">Quantity, Pro Rata Rotaract Dues</span>
-                                    <input type="number" data-check="qty-months" aria-label="Pro Rata Rotaract Dues quantity">
+                                    <input type="number" data-check="qty-months" data-prefill="1" aria-label="Pro Rata Rotaract Dues quantity" readonly>
                                     <span class="ws-field-feedback" hidden></span>
                                 </label>
                             </td>
@@ -829,14 +805,14 @@
                             <td>
                                 <label class="ws-field">
                                     <span class="ws-sr-only">Unit price, Pro Rata Rotaract Dues</span>
-                                    <input type="number" inputmode="decimal" step="0.01" data-check="unit-prorata">
+                                    <input type="number" inputmode="decimal" step="0.01" data-check="unit-prorata" data-prefill="1" readonly>
                                     <span class="ws-field-feedback" hidden></span>
                                 </label>
                             </td>
                             <td>
                                 <label class="ws-field">
                                     <span class="ws-sr-only">Total, Pro Rata Rotaract Dues</span>
-                                    <input type="number" inputmode="decimal" step="0.01" data-check="tot-prorata">
+                                    <input type="number" inputmode="decimal" step="0.01" data-check="tot-prorata" data-prefill="1" readonly>
                                     <span class="ws-field-feedback" hidden></span>
                                 </label>
                             </td>
@@ -845,7 +821,7 @@
                             <td class="ws-invoice-qty">
                                 <label class="ws-field">
                                     <span class="ws-sr-only">Quantity, local tax on dues</span>
-                                    <input type="number" data-check="qty-tax-m" aria-label="Local tax on dues quantity">
+                                    <input type="number" data-check="qty-tax-m" data-prefill="1" aria-label="Local tax on dues quantity" readonly>
                                     <span class="ws-field-feedback" hidden></span>
                                 </label>
                             </td>
@@ -870,7 +846,7 @@
                             <td class="ws-invoice-qty">
                                 <label class="ws-field">
                                     <span class="ws-sr-only">Quantity, local tax on pro rata dues</span>
-                                    <input type="number" data-check="qty-tax-mo" aria-label="Local tax on pro rata quantity">
+                                    <input type="number" data-check="qty-tax-mo" data-prefill="1" aria-label="Local tax on pro rata quantity" readonly>
                                     <span class="ws-field-feedback" hidden></span>
                                 </label>
                             </td>
@@ -926,10 +902,11 @@
             </div>
             <button type="button" class="btn btn-secondary ws-check-btn" data-check-group="final">Check final invoice</button>
             <div class="ws-reflect" data-reflect="final" hidden></div>
+            <div class="ws-reveal" data-reveal="final" hidden></div>
 
             <div id="complete-banner" class="ws-complete" hidden>
                 <h3>Congratulations. Worksheet complete</h3>
-                <p>You got every stage right: invoice year, months, rates, local currency, the roster, tax, and totals.</p>
+                <p>You got every stage right: invoice year, months, rates, roster and dues, tax, and totals.</p>
                 <button type="button" class="btn btn-primary" id="btn-banner-cert">Claim your certificate</button>
             </div>
         </section>
@@ -945,7 +922,7 @@
         <div class="host-modal-card learn-dialog-card ws-celebrate-card" role="dialog" aria-modal="true" aria-labelledby="ws-celebrate-title">
             <p class="ws-stage-label">Worksheet complete</p>
             <h3 id="ws-celebrate-title">Congratulations</h3>
-            <p id="ws-celebrate-body" class="ws-lead">You finished all eight stages.</p>
+            <p id="ws-celebrate-body" class="ws-lead">You finished all six stages.</p>
             <div class="ws-inline-actions">
                 <button type="button" id="ws-celebrate-close" class="btn btn-secondary">Close</button>
                 <a class="btn btn-primary" href="../index.html" target="_blank" rel="noopener noreferrer">Open the live calculator</a>

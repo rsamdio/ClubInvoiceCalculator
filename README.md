@@ -29,7 +29,7 @@ Figures are estimates only. Official invoices come from Rotary (My Rotary). Dues
 - **Cloud backup (optional):** Google sign-in; **manual Save to Cloud only** (nothing autosaves). Button shows Unsaved / Saving / Saved while signed in
 - **Sign-in conflict:** if cloud data exists, choose current session or load from cloud
 - **First-visit help:** instructions modal matching the current UI flow
-- **Rotaract Club Invoice Basics:** eight-stage worksheet at [`/learn/`](https://dues.rsamdio.org/learn/) (self-paced on-device, or live session via a 6-digit host code). Same $8 / $5 January 1 model as the calculator.
+- **Rotaract Club Invoice Basics:** six-stage worksheet at [`/learn/`](https://dues.rsamdio.org/learn/) (self-paced on-device, or live session via a 6-digit host code). Same $8 / $5 January 1 model as the calculator.
 
 ## Repository layout
 
